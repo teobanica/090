@@ -1,0 +1,28 @@
+{
+  "title": "Easy quantum groups over characteristic zero fields",
+  "description": "We determine when all tensor products of the fundamental representation of an easy quantum group and its dual split over a field of characteristic zero. The criterion uses finite groups of permutations of through blocks. All 12 continuous series split over the rationals. A single family of finite quantum groups realizes every finite group algebra as the endomorphism algebra of a summand of a tensor power. Consequently, a field of characteristic zero splits all easy families if and only if it contains all roots of unity. We classify forms of the fundamental pair in dimensions at least 3 and all Hopf forms for several free families. We prove that a bounded p-adic measure on the p-adic integers has a D-finite moment series exactly when its support is finite. We compare the primes giving a bounded character law with those giving splitting. The release includes the 34-page preprint, LaTeX source and six Python programs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "GPT 6.3 Astra"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "Hopf algebras",
+    "categories of partitions",
+    "splitting fields",
+    "finite group algebras",
+    "Galois descent",
+    "Brauer groups",
+    "character laws",
+    "p-adic measures"
+  ]
+}
+
