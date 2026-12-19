@@ -1,0 +1,1388 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem*{introdef}{Definition}
+\newtheorem*{classification}{Theorem}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Easy quantum groups over characteristic zero fields}
+\author{GPT 6.3 Astra and Teo 2.2 Lynx}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study when the irreducible representations of an easy quantum group can be defined over the rationals. This holds for all continuous families. We also find a single family of finite quantum groups which realizes every finite group algebra as the endomorphism algebra of a summand of a tensor power. Over fields of characteristic zero we classify forms with a fundamental representation for $N\geq3$, and all Hopf forms for several free families. We prove that a bounded measure on $\mathbb Z_p$ with D-finite moment series has finite support, and compare the primes giving a bounded character law with those giving splitting over $\mathbb Q_p$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let us start with Brauer's work on the orthogonal group \cite{brauer}. Which linear operations on an $N\times N$ real matrix commute with every orthogonal change of coordinates?
+
+In other words, we want the linear maps $T$ satisfying
+\[
+ T(UXU^t)=UT(X)U^t
+\]
+for every $X$ and every $U\in O_N$. The solutions are the linear combinations of the $3$ maps
+\[
+ X\to X,\qquad X\to X^t,\qquad X\to Tr(X)I.
+\]
+The coefficients of $X_{kl}$ in the $ij$ entries of these $3$ matrices are respectively
+\[
+ \delta_{ik}\delta_{jl},\qquad \delta_{il}\delta_{jk},\qquad \delta_{ij}\delta_{kl}.
+\]
+These are the $3$ ways of pairing $4$ indices. The coefficient is $1$ if both pairs match and $0$ otherwise.
+
+If we identify the matrix units with the basic tensors $e_i\otimes e_j$, the action $X\to UXU^t$ becomes $U\otimes U$. Brauer's theorem gives the answer for every tensor power. The linear maps commuting with $U^{\otimes k}$ for all $U\in O_N$ are spanned by the maps associated to the pairings of $2k$ points.
+
+The idea of easiness \cite{bs} is to allow more general partitions. We denote by $P(k,l)$ the set of partitions of $k$ upper points and $l$ lower points into blocks. We think of the $k$ upper points as inputs and of the $l$ lower ones as outputs. Write $e_1,\ldots,e_N$ for the standard basis of $F^N$, where $F$ is a field of characteristic zero.
+
+\begin{introdef}
+To a partition $\pi\in P(k,l)$ we associate the linear map
+\[
+ T_\pi(e_{i_1}\otimes\ldots\otimes e_{i_k})
+ =\sum_{j_1,\ldots,j_l=1}^N
+ \delta_\pi\begin{pmatrix}
+ i_1&\ldots&i_k\\
+ j_1&\ldots&j_l
+ \end{pmatrix}
+ e_{j_1}\otimes\ldots\otimes e_{j_l},
+\]
+where $\delta_\pi$ is $1$ if the indices agree within each block of $\pi$, and $0$ otherwise. Different blocks may carry the same index. An orthogonal family of quantum groups with fundamental representations $u$ of size $N$ is called easy if there is a category of partitions $D$, with $D(k,l)\subset P(k,l)$, such that
+\[
+ Hom(u^{\otimes k},u^{\otimes l})
+ =span_F\{T_\pi\mid\pi\in D(k,l)\}
+\]
+for every $N,k,l$. Here $Hom$ denotes the space of intertwining operators.
+\end{introdef}
+
+The point is that the same partitions work for every $N$. A category contains the identity and the pair and is closed under juxtaposition, composition and reflection. In the general case we color the points $+,-$ to distinguish $u$ from its dual. The same formula then applies to tensor products of $u$ and its dual in any order, using the dual basis at the minus signs. For instance, a pair with signs $+,-$ on the lower row gives the map sending $1$ to $\sum_i e_i\otimes e_i^*$, where $e_1^*,\ldots,e_N^*$ are the dual basis vectors.
+
+Which families does this cover? We recall the classification in \cite{list}, keeping the fundamental representation as part of the data.
+
+\begin{classification}[Classification]
+Each easy family belongs to exactly one of the following classes.
+\begin{enumerate}
+\item In the continuous case all blocks have size at most $2$. There are $7$ series consisting of pairings and $5$ further series allowing singletons. Within each series the parameters prescribe how the signs can be paired, the possible sums of signs and the allowed crossings.
+\item In the monomial case the category contains the partition consisting of a single block of $4$ points with signs $+,-,+,-$ in one row. The parameters describe walks on a tree, specifying the returns to a block, the closed walks and the allowed crossings.
+\end{enumerate}
+\end{classification}
+
+Here are some familiar examples, using the usual compact group notation over $\mathbb C$. Read the partitions on one row, turning inputs into outputs by duality.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Allowed blocks}&\text{All crossings allowed}&\text{Noncrossing only}\\
+ \midrule
+ \text{Pairs}&O_N&O_N^+\\
+ \text{Pairs of opposite signs}&U_N&U_N^+\\
+ \text{Pairs and singletons}&B_N&B_N^+\\
+ \midrule
+ \text{Blocks of even size}&H_N&H_N^+\\
+ \text{Arbitrary blocks}&S_N&S_N^+\\
+ \bottomrule
+ \end{array}
+\]
+The first $3$ rows belong to the continuous list and the last $2$ to the monomial list. Here $B_N$ is the subgroup of $O_N$ fixing the all-ones vector and $H_N$ is the group of signed permutation matrices.
+
+The matrices $T_\pi$ have entries $0,1$. We can therefore write down the intertwining relations over $\mathbb Q$, or over any field $F$ of characteristic zero.
+
+Bichon developed much of the algebraic theory of these examples over general fields. The cases $O_N^+,U_N^+$ arise from his work on bilinear forms \cite{bichon} and universal cosovereign Hopf algebras \cite{bcos}, respectively. For quantum permutations Bichon \cite{bper} proved that the coordinate algebra of $S_N^+$ is the universal cosemisimple Hopf algebra coacting on the algebra $F^N$ of functions on $N$ points.
+
+Can we also write down every irreducible representation over the ground field? For instance, in the orthogonal case over $\mathbb Q$ we have
+\[
+ End(u^{\otimes k})=span_{\mathbb Q}\{T_\pi\mid\pi\in D(k,k)\}.
+\]
+Is this algebra always a product of full matrix algebras over $\mathbb Q$? This is the first question at the end of \cite{fields}. We say that a family \emph{splits} over $F$ when we obtain such products over $F$ for all $N$ and all tensor products of $u$ and its dual.
+
+Cut a partition in $D$ between the rows. The blocks meeting both rows are called through blocks. Reflect the upper half and join each through block to its copy. This gives a projective partition $p$. Permuting the connections in all ways which keep the partition in $D$ gives a finite group $L_p$.
+
+\begin{introthm}
+An easy family $G=(G_N)$ with category $D$ splits over $F$ if and only if for every projective partition $p\in D$ we have
+\[
+ F[L_p]\simeq\bigoplus_{i=1}^{r_p}M_{n_i}(F).
+\]
+All $12$ continuous series split over $\mathbb Q$. Among the orthogonal easy families only the group-theoretical ones can fail to split over $\mathbb Q$.
+\end{introthm}
+
+For the group-theoretical categories of Raum and Weber \cite{rwg}, even at fixed $N$ we need only compute the stabilizers for an action of $S_N$ on a discrete group.
+
+How complicated can the answer be? Given a finite group $L$, write $F[L]$ for its group algebra, with basis the elements of $L$ and multiplication given by the group law.
+
+\begin{introthm}
+There is an orthogonal easy family $G=(G_N)$ of finite quantum groups such that for every finite group $L$ we can find $N,k$ and a direct summand $V$ of $u^{\otimes k}$ with
+\[
+ End(V)\simeq F[L].
+\]
+The projection onto $V$ can be chosen over $\mathbb Q$. A field of characteristic zero splits all easy families if and only if it contains all roots of unity.
+\end{introthm}
+
+For $G_3$ the first failure of rational splitting occurs at $k=8$. We find a summand whose endomorphism algebra is
+\[
+ \mathbb Q[t]/(t^3-1)\simeq\mathbb Q\times\mathbb Q(\sqrt{-3}).
+\]
+Thus the $0,1$ matrices in the definition lead us to a primitive cube root of unity when we decompose the representation.
+
+There is a second question. How many different quantum groups over $F$ become isomorphic to a given one over an algebraic closure of $F$? These are its \emph{forms}. We first keep track of the fundamental representation as well. In Hopf algebra language we classify forms of the pair consisting of the coordinate algebra and its fundamental comodule, allowing changes of basis.
+
+The answer involves familiar objects. An \'etale algebra of degree $N$ over $F$ is a product of finite field extensions of $F$ of total dimension $N$. For instance, both $\mathbb Q\times\mathbb Q$ and $\mathbb Q(\sqrt{2})$ have degree $2$. They become isomorphic over $\overline{\mathbb Q}$.
+
+In the partition picture $u$ carries the sign $+$ and its dual the sign $-$. The charge of a block on one row is the number of plus signs minus the number of minus signs.
+
+\begin{introthm}
+For $N\geq3$ the forms of the pair are as follows.
+\begin{enumerate}
+\item In the continuous case take $d=N-1$ if singleton blocks occur and $d=N$ otherwise. If some pair has equal signs, the parameters are the nonsingular quadratic forms of dimension $d$ up to similarity. Otherwise there is just one form.
+\item In the monomial case, where some block has size at least $3$, take an \'etale algebra $K$ of degree $N$ over $F$, up to isomorphism. Let $s$ be the greatest common divisor of all block charges, with $s=0$ if they all vanish. For $s\geq2$ choose in addition a unit of $K$, up to automorphisms of $K$ over $F$, multiplication by scalars in $F^\times$ and multiplication by $s$-th powers of units. For $s=0,1$ the algebra $K$ alone suffices.
+\end{enumerate}
+\end{introthm}
+
+If we forget the fundamental representation, an automorphism can take it to a different representation. Even when its isomorphism class is fixed, there can be a Brauer obstruction to realizing it over $F$. For the quantum permutation group $S_N^+$ both difficulties disappear.
+
+\begin{introthm}
+For $N\geq3$ the Hopf automorphisms of the coordinate algebra of $S_N^+$ over an algebraically closed field of characteristic zero are exactly the simultaneous permutations of the rows and columns. Over $F$ every Hopf form is the quantum automorphism algebra of a unique \'etale algebra of degree $N$ up to isomorphism, including at $N=6$.
+\end{introthm}
+
+Finally, what becomes of the probability laws associated to easy quantum groups? The main character is the sum of the diagonal entries of $u$. Its moments are dimensions of fixed spaces, so the very same integers can be viewed as real or $p$-adic numbers. The question in \cite{fields} is whether a change of scale turns the semicircle and free Poisson laws into bounded measures on $\mathbb Z_p$.
+
+Call a power series D-finite if it satisfies a nontrivial linear differential equation with polynomial coefficients. We apply this to the ordinary generating series of the moments.
+
+\begin{introthm}
+A bounded $\mathbb C_p$-valued measure on $\mathbb Z_p$ has D-finite ordinary moment series if and only if it has finite support. No nonzero dilation of the semicircle or free Poisson law of parameter $1$ is such a measure.
+\end{introthm}
+
+We return to the family $G=(G_N)$ of finite quantum groups for which every finite group algebra $F[L]$ occurs as the endomorphism algebra of a summand of a tensor power. How does the splitting of the representations over $\mathbb Q_p$ relate to the boundedness of the character law?
+
+\begin{introthm}
+Let $u$ be the fundamental representation of $G_N$, with $N\geq3$. For a prime $p$, consider the following conditions.
+\begin{enumerate}
+\item All tensor powers of $u$ split over $\mathbb Q_p$.
+\item The character $Tr(u)$ has the moments of a bounded measure on $\mathbb Z_p$.
+\end{enumerate}
+All $4$ answers occur with positive Dirichlet density. The conditions are independent for $N=3$ and positively correlated for $N\geq4$.
+\end{introthm}
+
+At $N=3$ the character has $63$ atoms. The primes giving a bounded law have density $1/28311552$. We will compute the splitting field of the atoms to obtain this fraction.
+
+The paper is organized as follows. Sections 1 and 2 deal with reconstruction and splitting. Sections 3 to 6 apply the classification and give the examples. Sections 7 to 10 concern forms, and Sections 11 and 12 deal with character laws and primes.
+
+\medskip
+\noindent{\bf AI statement.} This is the 90th recent paper of the second author, who is happy to announce that he has upgraded from Teo 2.1 Lynx to Teo 2.2 Lynx.
+
+\section{Partitions and intertwiners}
+
+We explain how to read a partition as a linear map. For instance, the partition of $4$ points with blocks $\{1,3\},\{2,4\}$ imposes the equalities $i_1=i_3$ and $i_2=i_4$. If all $4$ points are outputs, the corresponding vector is
+\[
+ \sum_{i,j=1}^N e_i\otimes e_j\otimes e_i\otimes e_j.
+\]
+Notice that the terms with $i=j$ are included. We require equality within a block and allow different blocks to have the same index.
+
+We now allow each point to carry a sign, following \cite{list}. The sign tells us whether to use the standard basis of $F^N$ or the dual basis.
+
+\begin{defn}
+An easy category $D$ consists of partitions of signed rows. It contains the opposite-sign pair and is closed under juxtaposition, cyclic rotation, reflection with change of signs, and capping $2$ neighbors of opposite signs. A cap joins their blocks and erases the $2$ points, discarding an empty block.
+\end{defn}
+
+Write $w$ for a word of signs. For a partition $\pi$ on $w$ we assign an index from $1$ to $N$ to each block. Reading the resulting indices in order gives a basic tensor, with the appropriate basis at each point. Summing these tensors over all assignments gives the partition vector $\xi_\pi$. We write $P(w)$ for all partitions of the row $w$ and $D(w)\subset P(w)$ for those belonging to $D$.
+
+To describe a map with inputs $a$ and outputs $b$, turn the inputs into outputs by reversing their order and changing their signs. Write $a^*$ for the resulting word and $D(a,b)=D(a^*b)$. For $\pi\in D(a,b)$ we define $T_\pi$ as follows. Put the input indices in reverse order followed by the output indices on the row $a^*b$. The corresponding matrix entry is $1$ if the indices agree within each block, and $0$ otherwise. Composition gives a factor $N$ per erased component, and reflection of arrows gives the ordinary transpose.
+
+We use the same convention for representations. A word $w$ specifies a tensor product $u^w$ with $u$ at each plus sign and the dual matrix $v=u^\vee$ at each minus sign. For example
+\[
+ w=(+,-,+)\qquad\text{gives}\qquad u^w=u\otimes v\otimes u.
+\]
+For an ordinary tensor power we simply write $u^{\otimes k}$.
+
+\begin{defn}
+The coordinate algebra of the easy quantum group associated to $D$ in dimension $N$ is generated over $F$ by the entries of $2$ matrices $u,v$ of size $N$, with relations
+\[
+ T_\pi u^a=u^b T_\pi,\qquad \pi\in D(a,b),
+\]
+for all words $a,b$. The coproduct and counit are given by
+\[
+ \Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj},\qquad \varepsilon(u_{ij})=\delta_{ij},
+\]
+and by the same formulas for $v$.
+\end{defn}
+
+The cups and caps give $uv^t=v^tu=vu^t=u^tv=1$, so $v=(u^{-1})^t$. The relations are compatible with coproduct and counit by matrix multiplication. The antipode interchanges $u$ and $v^t$, reversing products. Indeed on a word its value is the inverse matrix, computed by reversing the factors. Applying it to an arrow relation gives the same relation for the inverse matrices. This gives a Hopf algebra with $S^2=id$.
+
+We write $Hom(u^a,u^b)$ for the space of all linear maps $T$ satisfying $Tu^a=u^bT$, and $End(u^a)$ when $a=b$. We work over $F$ unless another field is specified. The question is whether imposing the listed relations has introduced any further intertwiners.
+
+For algebraic Tannaka duality see Schauenburg \cite{schauenburg}. For the correspondence between fiber functors and Hopf-Galois objects see Bichon \cite{bgal} and Ulbrich \cite{ulbrich}. We give a direct proof of the duality assertion in \cite{fields} for both colors. We define the integral on the free algebra before checking the relations.
+
+\begin{thm}\label{dual}
+The presentation commutes with extension of scalars from $\mathbb Q$, and
+\[
+ Hom(u^a,u^b)=span_F\{T_\pi\mid\pi\in D(a,b)\}.
+\]
+There is a normalized bi-invariant functional $h$ with $h((u^w)_{ij})=(P_w)_{ij}$, where $P_w$ is the rational orthogonal projection onto the span of the vectors $\xi_\pi$ for $\pi\in D(w)$, extended to $F$.
+\end{thm}
+\begin{proof}
+Base change follows from the presentation. Choose a basis of the span of the partition vectors over $\mathbb Q$ and form the matrix $X$ having these vectors as columns. Put
+\[
+ P_w=X(X^tX)^{-1}X^t,
+\]
+with value zero for an empty basis. The inverse exists by the sum of squares argument over $\mathbb Q$. In particular the formula works when the Gram matrix of the full list is singular.
+
+Define $h$ by the proposed formula on monomials in the free algebra, including $h(1)=1$. Tensor any arrow $T=T_\pi$ on either side with identities, giving $R=1\otimes T\otimes1$. If $U_c,U_d$ denote the spans of the partition vectors at the source and target, composition gives $R(U_c)\subset U_d$ and $R^t(U_d)\subset U_c$. Thus $R(U_c^\perp)\subset U_d^\perp$ by transposition, and we have
+\[
+ RP_c=P_dR.
+\]
+Entry by entry this says that $h$ kills the defining relation multiplied on the left and right by arbitrary monomials. Thus $h$ descends.
+
+The columns of $P_w$ are invariant and its rows are invariant covectors, by the row relations and their transposes. Thus $u^wP_w=P_w=P_wu^w$, giving both invariances of $h$. Conversely $u^w x=x$ implies $P_w x=x$ on applying $h$. This proves equality of the fixed spaces, and bending the input legs gives the assertion for arrows.
+\end{proof}
+
+In particular $h(Tr(u^w))$ is the rank of the Gram matrix of the partition vectors. Its entry at $\pi,\rho$ is $N$ raised to the number of blocks left after imposing the equalities of both partitions. This follows by counting the free indices.
+
+We also recover the categories from the families. Indeed the vector of a partition is the sum, over its coarsenings, of the vectors in which different blocks must have different indices. This is a triangular change of basis. In length $r$ the latter vectors have disjoint supports and are all nonzero for $N\geq r$, giving linear independence.
+
+\begin{prop}\label{semi}
+The coordinate Hopf algebra is cosemisimple and every algebra $End(u^w)$ is semisimple. All these endomorphism algebras at a given $N$ split over $F$ if and only if every simple comodule over $\bar F$ has an $F$-model.
+\end{prop}
+\begin{proof}
+A normalized integral gives cosemisimplicity by averaging. More explicitly, on the space of linear maps between $2$ comodules apply $id\otimes h$ to the coaction on the target tensored with the dual of the source. This projects onto comodule maps and commutes with composition by comodule maps on either side. Averaging a linear retraction therefore splits every inclusion.
+
+Every simple occurs in a tensor word, since the coefficient spaces of the words span the Hopf algebra. In a semisimple decomposition each simple contributes a matrix algebra over its endomorphism division algebra. Formation of intertwiners commutes with scalar extension by taking kernels. Hence the simple summands remain simple over $\bar F$ exactly when the division algebras are $F$. Conversely an $F$-model of a geometric constituent maps nontrivially to any $F$-simple containing it after extension, and so is isomorphic to that simple.
+\end{proof}
+
+\section{Permuting the through blocks}
+
+We first explain the link between direct summands and corners of algebras. Suppose $V$ is a direct summand of $U$, and let $e$ be the projection onto $V$ along an invariant complement. The intertwiners of $V$ extend to $U$ by setting them equal to zero on the complement. In block matrices this gives
+\[
+ End(V)\simeq e\,End(U)\,e,\qquad
+ T\to\begin{pmatrix}T&0\\0&0\end{pmatrix}.
+\]
+The algebra on the right is called a corner. We will apply this observation to tensor products of $u$ and its dual.
+
+Fix a word $w$ of length $r$. Draw an intertwiner of $u^w$ with the inputs above and the outputs below. Its through blocks meet both rows. Cutting across the middle leaves $2$ patterns, with the through blocks marked on each side.
+
+\begin{defn}
+A projective partition $p$ is obtained by doubling one pattern, joining each marked block to its copy. We require $p\in D(w,w)$. Number its $t$ marked blocks and write $p_\sigma$ for the diagram joining input block $i$ to output block $\sigma(i)$. We call
+\[
+ L_p=\{\sigma\in S_t\mid p_\sigma\in D(w,w)\}
+\]
+the group of permutations of the through blocks of $p$.
+\end{defn}
+
+Composition and reflection give the group operations. For instance, for the identity diagram on $r$ points in the Brauer category we obtain $S_r$. If only noncrossing pairings are allowed, the only possible permutation is the identity.
+
+The groups $L_p$ enter the representation theory over $\mathbb C$ in the work of Freslon and Weber \cite{fw}. They obtain a surjection from $\mathbb C[L_p]$ onto the endomorphism algebra of a subrepresentation. Flake and Maassen \cite{fm} identify the group algebra in a quotient of the formal diagram algebra. Our question is which fields split the endomorphism algebras. We work with the evaluated diagrams over $F$, allowing linear dependencies.
+
+Put $A=End(u^w)$ for the rest of this section. Let $I_j$ be the span of the partition maps with at most $j$ through blocks, and set $I_{-1}=0$. Composition cannot increase the number of through blocks of either factor, so these are ideals.
+
+\begin{lem}\label{layers}
+Suppose $p$ has $t$ through blocks and $b$ unmarked blocks on each side. Then $e=N^{-b}T_p$ is an idempotent. In the quotient $A/I_{t-1}$ the corner cut out by $e$ is a quotient of the group algebra $F[L_p]$. The map is given on group elements by
+\[
+ \sigma\to N^{-b}T_{p_\sigma}\pmod {I_{t-1}},
+\]
+and is an isomorphism for $N\geq2r$.
+\end{lem}
+\begin{proof}
+Place a diagram between $2$ copies of $p$. If the result still has $t$ through blocks, none of the marked blocks on either outer boundary can merge or disappear. The result is therefore some $p_\sigma$, up to removed loops. All other terms vanish in the quotient. In multiplying $2$ such diagrams, the $b$ unmarked middle blocks close into loops, giving
+\[
+ T_p^2=N^b T_p,\qquad T_{p_\sigma}T_{p_\tau}=N^b T_{p_{\sigma\tau}}.
+\]
+Thus the normalization gives an idempotent and a surjective algebra map. Independence in length $2r$ proves injectivity in the stated range.
+\end{proof}
+
+A corner of a product of full matrix algebras over $F$ is again such a product, as is any quotient. We can now test splitting without computing the irreducibles.
+
+\begin{thm}\label{split}
+For a fixed word $w$ of length $r$ the following are equivalent.
+\begin{enumerate}
+\item $End(u^w)$ is split for every $N$.
+\item $End(u^w)$ is split for one $N\geq2r$.
+\item $F[L_p]$ is split for every projective $p\in D(w,w)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The first condition implies the second. For $N\geq2r$ each group algebra in the third condition is a corner of a quotient of $End(u^w)$ by Lemma~\ref{layers}, so the second implies the third.
+
+Assume the third condition and take any $N$. Choose a simple factor $B$ of $A=End(u^w)$ and the least $t$ for which $I_t$ has nonzero image in $B$. Choose a diagram $d$ of through count $t$ surviving there. Writing $d^*$ for the reflected diagram, the product $dd^*$, with loops removed, is a projective $p$ of the same count. It survives since $dd^*d$ is $d$ up to loops.
+
+The corresponding nonzero corner of $B$ is a quotient of $F[L_p]$ by the lemma. It is split. Writing $B=M_m(\Delta)$ over a division algebra, any nonzero corner is $M_j(\Delta)$ for some $j\geq1$. Thus $\Delta=F$.
+\end{proof}
+
+In particular we have a bound which is independent of the category and the matrix size.
+
+\begin{cor}\label{bound}
+In tensor length $r\geq1$ a splitting field is obtained by adjoining a primitive root of unity of order $lcm(1,\ldots,r)$ to $F$.
+\end{cor}
+\begin{proof}
+Every $L_p$ embeds in $S_r$. Its exponent divides the indicated number, so Brauer's splitting field theorem applies, see Serre \cite{serre}.
+\end{proof}
+
+\section{The 12 continuous series}
+
+One test covers all $12$ series, the first $7$ with pairs alone and the last $5$ allowing singletons.
+
+Read the signs of a row as the steps $+1,-1$ of a walk starting at $0$. The height of a step is the lower of its $2$ endpoints. For an integer $m\geq0$, the vertex of a step is its height modulo $m$, with the whole integer line used at $m=0$. Pairs have to be at the same vertex. The sign rule is one of the following.
+\[
+\begin{array}{cl}
+\toprule
+ O&\text{arbitrary signs}\\
+ U&\text{opposite signs}\\
+ T&\text{opposite signs after changing the sign at height }i+jm
+       \text{ by }(-1)^j\\
+\bottomrule
+\end{array}
+\]
+In rule $T$ we have $m>0$ and $0\leq i<m$. To specify the possible crossings, let $X$ be the set of allowed height differences. For a crossing of $2$ pairs, choose one point of each pair and subtract their heights. The result must belong to $X$. Since $X$ is symmetric and invariant under translation by $m$, the choice of points and the order of subtraction do not matter.
+
+Finally the sum of the signs, called the charge of the row, must be a multiple of $q$. Here $q$ is a positive integer or $\infty$, with $q=\infty$ meaning that the sum must be zero. In a divisibility condition on $q$ we count $\infty$ as a multiple of every positive integer.
+
+For $m=1$ all points are at the same vertex. Rule $T$ reverses the signs at odd heights.
+\[
+ \begin{array}{lcccc}
+ \text{Position}&1&2&3&4\\
+ \text{Height}&0&1&1&0\\
+ \text{Original sign}&+&+&-&-\\
+ \text{Corrected sign}&+&-&+&-
+ \end{array}
+\]
+On the row $++--$ the pairing $\{1,3\},\{2,4\}$ passes the sign test for $U$ but fails it for $T$. The pairing $\{1,4\},\{2,3\}$ passes both tests and has no crossing.
+
+Here is the list of Mang and Weber \cite{mwn1,mwn2} in the numbering of \cite{list}.
+\[
+\begin{array}{clcccc}
+\toprule
+ \text{Series}&\text{Blocks}&\text{Rule}&m&\text{Condition on }q&X\\
+\midrule
+ 1&\text{Pairs}&O&>0&2m\mid q&\mathbb Z\\
+ 2&&T&>0&2m\mid q&\mathbb Z\\
+ 3&&T&>0&2m\mid q&\mathbb Z-m\mathbb Z\\
+ 4&&U&>0&q=\infty&\mathbb Z\\
+ 5&&O&0&q=\infty&X_A\\
+ 6&&U&0&q=\infty&X_A\\
+ 7&&U&0&q=\infty&X_A-\{0\}\\
+\midrule
+ 8&\text{Pairs and singletons}&O&>0&m\mid q&*\\
+ 9&&T&>0&2m\mid q&*\\
+ 10&&U&>0&m\mid q&*\\
+ 11&&O&0&q=\infty&*\\
+ 12&&U&0&q=\infty&*\\
+\bottomrule
+\end{array}
+\]
+In series $5,6,7$ we put
+\[
+ X_A=\mathbb Z-(A\cup(-A)),
+\]
+where $A$ is any set of positive integers closed under addition, including the empty set. A star allows any symmetric set $X$ invariant under translation by $m$. Singletons, when allowed, can have either sign.
+
+For example, set $m=1$ and $q=2$ in the first $3$ series. In series $1$ all pairings are allowed. In series $2$ the corrected signs alternate along the row, so each pair must join an odd position to an even one. In series $3$ we have in addition $X=\emptyset$, so the pairings must be noncrossing. We recover respectively $O_N$, the half-liberated orthogonal group $O_N^*$ and $O_N^+$.
+
+To compute $L_p$ we only need endomorphisms, so the charge is automatically zero. Start the walk on $w^*w$ at $0$. The first half ends at $-\sigma(w)$, where $\sigma$ is the sum of signs. From there the $w$ half retraces the walk back to $0$. A translation of heights preserves the rules, since in rule $T$ it changes the corrected signs by a common factor at each vertex.
+
+\begin{lem}\label{strings}
+Label the marked positions on the $w$ side by their vertex, adding the sign in rule $U$ and the corrected sign in rule $T$. Then $L_p$ consists of the label-preserving permutations which preserve the order of every $2$ positions whose vertices cannot cross.
+\end{lem}
+\begin{proof}
+A through pair joins a position on one side to a position on the other with matching label, the reflection having already changed the sign. $2$ through pairs cross exactly at an inversion. Crossings of a through pair with a pair confined to one side depend only on the position on that side and its vertex. The latter tests already hold for the double.
+\end{proof}
+
+For example, in $a,b,a$ we cannot exchange the $2$ copies of $a$ if $a$ cannot cross $b$.
+
+\begin{thm}\label{continuous}
+For every continuous easy category the groups $L_p$ are products of symmetric groups. Thus all its tensor endomorphism algebras split over $\mathbb Q$.
+\end{thm}
+\begin{proof}
+Record the label of each marked position and, for every label forbidden to cross it, the number of earlier marked positions with that label. These records are preserved by Lemma~\ref{strings}.
+
+Conversely, retain only $2$ distinct labels $a,b$ forbidden to cross. The number of preceding $b$'s is constant on each run of $a$'s and increases strictly from one run to the next. Thus a permutation preserving the records preserves each run of $a$'s and likewise each run of $b$'s. This preserves their relative order. If a label cannot cross itself, its counts distinguish all its occurrences.
+
+It follows that arbitrary permutations within each record class are allowed. The symmetric groups split over $\mathbb Q$ by the Specht construction, so Theorem~\ref{split} applies.
+\end{proof}
+
+The crossing parameters can be quite arbitrary in the series with singletons. The proof uses only the crossing relation on the finite list of vertices visited by the word. In particular it works without any periodicity assumption on the walk.
+
+\section{Orthogonal families on trees}
+
+An orthogonal category allows us to change signs freely, so we suppress them. Besides the continuous cases, the orthogonal classification of Raum and Weber \cite{rwg,rw}, in the form given in \cite{list}, leaves the group-theoretical categories, $2$ noncrossing cases $NC,NC_{ev}$ and the series
+\[
+ D_h=\langle (a_1\ldots a_l a_l\ldots a_1)^2\mid 1\leq l\leq h\rangle,
+ \qquad h=1,2,\ldots,\infty .
+\]
+Here we name the blocks by letters and read the row from left to right. Thus $abba$ means that the outer points are paired, as are the inner ones. The $a_i$ name different blocks, the square uses the same letters twice, and $ev$ means even total length. Through blocks of a noncrossing partition have only one possible matching. We examine $D_h$.
+
+Let $W$ be the free product of countably many copies of $\mathbb Z_2$, one per letter. In its Cayley tree the vertices are reduced words. A step with label $a$ appends $a$, or erases the last letter if it is already $a$. Write $d(e,f)$ for the minimum of the distances between endpoints of $2$ edges. In particular incident edges have distance zero. The following is the word test of \cite{list}, expressed in this tree.
+
+\begin{lem}\label{tree}
+A row belongs to $D_h$ precisely when its walk is closed, all visits to any one letter traverse the same unoriented edge, and
+\[
+ d(e,f)\leq h-2
+\]
+whenever the corresponding blocks cross. At $h=1$ all crossings are forbidden, and at $h=\infty$ the distance condition is void.
+\end{lem}
+\begin{proof}
+The full reading must be trivial. The open gaps at a letter $a$ have to read in $\langle a\rangle$ and contain no $a$, hence read the identity. This is equivalent to retracing the same edge on successive visits. For edges $x\langle a\rangle,y\langle b\rangle$ the shortest word length in $\langle a\rangle x^{-1}y\langle b\rangle$ is their minimum endpoint distance. The comparison test in the classification is exactly the indicated bound.
+\end{proof}
+
+Read the $2$ halves of a double in the same direction from the same root, reversing the second half of the closed walk. Their common edges are the through blocks. The edges common to $2$ rooted subtrees form a rooted subtree $T$, allowing a single vertex. Mark also their common terminal vertex $v$. Order the edges of $T$ by first occurrence in one half. Call $2$ different edges far apart if $d(e,f)>h-2$.
+
+\begin{prop}\label{treeaut}
+For a double $p$ in $D_h$, $L_p$ is the group of automorphisms of $T$ fixing the root and $v$ and preserving the relative order of every $2$ edges far apart.
+\end{prop}
+\begin{proof}
+A new matching identifies the letters of the $2$ halves by a bijection on their through letters. Inside each half the tree and walk are unchanged up to renaming. Traversing the same edge on both sides forces the entire paths from the root to it to match. Closure forces the terminal paths to match as well. Conversely a rooted tree automorphism fixing $v$ makes these identifications consistently. The remaining branches use disjoint letters on the $2$ sides, and no additional identification is possible.
+
+A crossing with a block confined to one half depends only on that half, because a through block has a visit in the other half. Its distance test is unchanged. For $2$ through edges far apart, all visits to one must precede all visits to the other within each half. Indeed an occurrence of $e,f,e$ would give a crossing with the other copy of $f$ in the double. The $2$ separated strings give a crossing after gluing exactly when their orders in the $2$ forward walks differ. This proves the assertion.
+\end{proof}
+
+We give some detail on this order condition. For unrestricted rooted trees, permutations of identical branches give wreath products. Here a restriction on the order of distant edges could in principle leave a subgroup of a symmetric group.
+
+\begin{lem}\label{coloredtree}
+Give a finite rooted tree arbitrary vertex and edge colors and a linear order on the edges. The group preserving the root, the colors and the order on pairs at distance greater than $h-2$ is obtained from trivial groups by direct products and wreath products with symmetric groups.
+\end{lem}
+\begin{proof}
+Use induction on the height. At the root, the height of a branch includes its first edge. Edges at depths $i,j$ in different branches have distance $i+j-2$. Call a branch high if its height $r$ satisfies $2r>h$.
+
+Every high branch is fixed setwise. Indeed among branches of the same high height take the first edge of depth $r$ in their union. Its image cannot belong to another branch, since edges at depth $r$ in different branches are far apart and their relative order is preserved. More explicitly, the ordered list of branch names at depth $r$ starts with a run from one branch, and its members must still precede every edge in all other image branches. This fixes the first branch. Delete it from the list and repeat.
+
+Make one part of each high branch and one part of all the remaining branches together. These parts are invariant. For an edge of depth $i$ in one part, add to its color the number of earlier edges in each other part at each depth $j$ with $i+j>h$. The additional colors are invariant. They suffice for all comparisons between parts, by the $2$-label initial segment argument of Theorem~\ref{continuous}, taking the part and depth as label.
+
+We can now act independently on the parts. Inside a high branch remove the fixed first edge and apply induction below it. Comparisons with that edge can be retained as colors recording the side of it on which each sufficiently distant edge occurs. Within the union of low branches no $2$ edges are far apart, since any path between endpoints has a choice of length at most $2\lfloor h/2\rfloor-2$ for distinct branches, with the same bound inside one branch. For $h=\infty$ there are no comparisons at all. The ordinary colored rooted tree group on the low branches is the product over isomorphism types of the automorphism group of a branch wreath the symmetric group on its copies. The same description recursively handles the interiors of these branches.
+\end{proof}
+
+To apply this observation we give the marked terminal vertex a separate color. We recall why the resulting groups are harmless over the rationals.
+
+\begin{lem}\label{wreath}
+If $L$ splits over $\mathbb Q$, then $L\wr S_m$ splits over $\mathbb Q$.
+\end{lem}
+\begin{proof}
+Choose rational models $V_i$ of all geometric simples of $L$. A simple of the base group $L^m$ is an external tensor product, with say $m_i$ copies of $V_i$. After reordering, its stabilizer in $S_m$ is $\prod_i S_{m_i}$. It extends over this stabilizer by permuting the equal tensor factors. Tensor the extension with any product of Specht modules of the stabilizer and induce to the whole wreath product. All operations are rational.
+
+Over an algebraic closure, restriction to the base group decomposes into isotypic components permuted by $S_m$. For an irreducible these components form one orbit. On a chosen component the extension just described leaves an ordinary representation of the stabilizer on the multiplicity space. It must be irreducible, and conversely this suffices for irreducibility by transitivity. Thus the construction gives all the geometric simples.
+\end{proof}
+
+We obtain the following reduction of the orthogonal problem.
+
+\begin{thm}\label{orth}
+Every orthogonal easy family outside the group-theoretical list splits over $\mathbb Q$.
+\end{thm}
+\begin{proof}
+Apply Theorem~\ref{continuous} to the small blocks. The noncrossing cases have trivial through groups. For $D_h$ use Proposition~\ref{treeaut} and Lemmas~\ref{coloredtree} and \ref{wreath}, followed by Theorem~\ref{split}.
+\end{proof}
+
+\section{The group-theoretical case}
+
+Keep the group $W$ of words from Section 4. Choose a normal subgroup $J$ invariant under all relabelings of the letters, including identifications. The category $D=P_J$ consists of the rows whose reading belongs to $J$. This is the group-theoretical list of Raum and Weber \cite{rwg}. Their semidirect products are examples of the compact bicrossed products of Fima, Mukherjee and Patri \cite{fmp}. Over $\mathbb C$ the parametrization of irreducibles by orbits and stabilizer representations is given by Fima and Wang \cite{fiwa}.
+
+Here we compute the endomorphism algebras directly over $F$, keeping $N$ fixed. The passage to exact equality patterns is also used by Flake and Maassen \cite{fm}.
+
+Denote the first $N$ generators of $W$ and their images in $W/J$ by $a_1,\ldots,a_N$. They generate the diagonal group $\Gamma_N$ in $W/J$. To each string $i=(i_1,\ldots,i_k)$ we associate its \emph{grade}, the element
+\[
+ g(i)=a_{i_1}\ldots a_{i_k}\in\Gamma_N.
+\]
+For example, the strings $1223$ and $3111$ have grades $a_1a_3$ and $a_3a_1$, which can be different.
+
+Fix the tensor length $k$. Group the basic tensors according to their grade, writing
+\[
+ V_g=span_F\{e_{i_1}\otimes\ldots\otimes e_{i_k}\mid g(i)=g\}.
+\]
+Permuting the $N$ letters permutes the grades. Write $L_g$ for the subgroup of $S_N$ fixing $g$. It acts on $V_g$ by permuting the indicated basis, and we write $End_{L_g}(V_g)$ for the linear maps commuting with this action.
+
+\begin{thm}\label{orbits}
+For the group-theoretical category $P_J$ we have
+\[
+ End(u^{\otimes k})\simeq\prod_g End_{L_g}(V_g),
+\]
+where we take one grade per orbit occurring at length $k$. At fixed $N$ all tensor powers split over $F$ precisely when $F$ splits the stabilizer $L_g$ of every element $g$ of $\Gamma_N$.
+\end{thm}
+\begin{proof}
+Replace each partition map by the indicator of its exact equality pattern. This is possible by triangular inversion since every coarsening is still allowed. An exact pattern of an input-output pair $(i,j)$ occurs if and only if $g(i)=g(j)$. In one direction simply substitute the indices in the block word. In the other, rename the distinct indices by the block letters, using stability of $J$.
+
+An exact pattern is an $S_N$-orbit. Thus our matrices are exactly those preserving each $V_g$ and commuting with the action of $S_N$. On one such space the restriction must commute with $L_g$. Conversely any such restriction extends uniquely to the whole orbit by conjugating by permutations. This proves the formula.
+
+If the groups split, the displayed endomorphism rings split by semisimplicity. Conversely spell $g$ by any string and append the string $11\,22\ldots NN$. The enlarged string still reads $g$ and has trivial stabilizer in $L_g$, since every index occurs. Its orbit under $L_g$ therefore spans a copy of the regular representation.
+
+Project onto that copy in $V_g$ and transport the projection to the other grades in the orbit, taking zero elsewhere. This gives a direct summand of the tensor power. Its endomorphism algebra is the commutant of the left regular action, hence the group algebra $F[L_g]$ acting by right multiplication by inverses. Splitting of the tensor power implies splitting of this corner.
+\end{proof}
+
+For example, take $J=1$, $N=2$ and $k=2$. There are $4$ basic tensors. The strings $11,22$ have grade $1$, while $12,21$ have distinct grades exchanged by the transposition. An intertwiner in the ordered basis $11,22,12,21$ has the form
+\[
+ \begin{pmatrix}
+ a&b&0&0\\ b&a&0&0\\ 0&0&c&0\\ 0&0&0&c
+ \end{pmatrix}.
+\]
+Indeed the first $2$ vectors can mix, and the last $2$ must be scaled by the same number. The $3$ independent scalars $a+b,a-b,c$ give $End(u^{\otimes 2})\simeq F^3$.
+
+In general for $J=1$ the stabilizer of a reduced word fixes every letter in that word. For the commutator subgroup $J=W'$ the word records the subset of letters of odd multiplicity. The stabilizers are respectively a symmetric group and a product of $2$ symmetric groups. Both families split over $\mathbb Q$.
+
+We record the dimension formula from the semidirect product description \cite{rwg}. For background on finite Hopf algebras see Andruskiewitsch \cite{andrus}. In the finite case the semidirect product also fits the exact factorization construction studied by Natale \cite{natale}.
+
+\begin{prop}\label{finite}
+For $P_J$ the Hopf algebra is finite dimensional if and only if $\Gamma_N$ is finite. In that case its dimension is $N!\,|\Gamma_N|$.
+\end{prop}
+\begin{proof}
+The diagonal matrix with entries $a_i$ satisfies every row relation and gives a quotient onto $F[\Gamma_N]$. For the dimension assertion consider the direct sum of the tensor powers of lengths $0$ to $k$. The proof of Theorem~\ref{orbits} works with different input and output lengths as well. Its commutant of intertwiners is therefore the image of the algebra generated by the grade projections and the permutations, by the double centralizer theorem. For finite $\Gamma_N$ this is the action of the skew group algebra $F^{\Gamma_N}\rtimes S_N$, which is semisimple by averaging over $S_N$ after splitting by grades.
+
+For $k$ large each grade contains a string using every letter, by the padding argument. The operators obtained by projecting onto a grade and then permuting the letters are linearly independent. Indeed on a string using every letter, all permutations give different strings and only the projection for its own grade contributes. The double commutant has dimension $N!\,|\Gamma_N|$. It is the image of the linear dual of the Hopf algebra, again by the double centralizer theorem applied to the cosemisimple coefficient coalgebra of this sum. Thus the coefficient spaces stabilize at that dimension and exhaust the Hopf algebra.
+\end{proof}
+
+\section{All finite groups in one family}
+
+We now construct the family of Theorem B. In the diagonal group we want the commutators to commute with one another and to have order dividing $3$. Thus, with primes denoting derived subgroups, put
+\[
+ J=W''(W')^3,
+\]
+where the last factor is generated by the cubes in $W'$. This subgroup is preserved by every endomorphism of $W$. Write $G_N$ for the easy quantum group associated to $P_J$ in dimension $N$. We will use the same notation for this family in Sections 11 and 12.
+
+\begin{lem}\label{edges}
+The diagonal groups have orders
+\[
+ |\Gamma_N|=2^N\,3^{(N-2)2^{N-1}+1}.
+\]
+For any oriented simple graph $X$ on a subset of $\{1,\ldots,N\}$ with no isolated vertices, the element
+\[
+ g_X=\prod_{i\to j\text{ in }X}[a_i,a_j],\qquad [a,b]=aba^{-1}b^{-1},
+\]
+determines all the directed edges of $X$.
+\end{lem}
+\begin{proof}
+Write $W_N=*_{i=1}^N\mathbb Z_2$. Killing the other letters gives a retraction of $W$ onto $W_N$. Thus $J\cap W_N=W_N''(W_N')^3$. Under abelianization $W_N$ maps onto $\mathbb Z_2^N$, and the successive letters of a word describe a path on the $N$-cube $Q_N$, starting at the origin.
+
+The kernel $W_N'$ is the fundamental group of this graph. Indeed its words are the closed paths, and cancelling a repeated letter deletes an immediate backtrack. A spanning tree therefore gives a free basis with
+\[
+ r_N=|E(Q_N)|-|V(Q_N)|+1=N2^{N-1}-2^N+1
+\]
+elements. Abelianizing this kernel modulo $3$ gives the exact sequence
+\[
+ 1\to H_1(Q_N,\mathbb F_3)\to\Gamma_N\to\mathbb Z_2^N\to1,
+\]
+which proves the order formula. In particular, paths represent the same element precisely when their endpoints agree and their oriented edge counts agree modulo $3$. Indeed the difference of the paths is then a cycle, and the graph has no boundaries in dimension $1$.
+
+For a particular pair $i,j$ send $a_i,a_j$ to $(12),(23)$ in $S_3$, and all other letters to $1$. This kills $J$, since the derived group of $S_3$ is cyclic of order $3$. Only the edge on that pair can contribute. Its $2$ possible orientations give the $2$ different $3$-cycles, and absence gives $1$.
+\end{proof}
+
+For $N=2,3$ the orders are $12,1944$. By Proposition~\ref{finite} the Hopf algebra at $N=3$ thus has dimension $6\cdot1944=11664$. To pass to arbitrary groups we use a directed version of the construction of Frucht \cite{frucht}.
+
+\begin{thm}\label{universal}
+The quantum groups $G_N$ are finite. For every finite group $L$ there exist $N,k$ and a direct summand $V$ of $u^{\otimes k}$ for $G_N$ such that
+\[
+ End(V)\simeq F[L].
+\]
+The projection onto $V$ can be chosen over $\mathbb Q$.
+\end{thm}
+\begin{proof}
+For an oriented graph $X$ without isolated vertices take $N=|V(X)|$ and spell $g_X$ by concatenating $ijij$ over the arrows. The resulting string uses every index. By Lemma~\ref{edges} its grade stabilizer is $Aut(X)$. The free orbit construction in Theorem~\ref{orbits} gives the required summand for this group. Its projection is diagonal with entries $0,1$. Finiteness follows from Proposition~\ref{finite}.
+
+To realize $L$ with $|L|\geq2$, take one vertex for each element of $L$. Assign distinct integers $l_s\geq3$ to $s\in L$. From each $x$ to $xs$ draw a directed path of length $l_s$, with fresh interior vertices, using a cycle for $s=1$. The original vertices are exactly those of outdegree $|L|$. An automorphism preserves the lengths of paths between successive original vertices, so it satisfies $f(xs)=f(x)s$. These are precisely the left translations, each extending uniquely. A single directed edge handles the trivial group.
+\end{proof}
+
+We now recover the example in the Introduction. The group is cyclic of order $3$, and the graph is a directed triangle.
+
+\begin{prop}\label{triangle}
+For $N\geq3$ the representation $u^{\otimes 8}$ of $G_N$ over $\mathbb Q$ has a direct summand $V$ with $End(V)\simeq\mathbb Q\times\mathbb Q(\sqrt{-3})$.
+\end{prop}
+\begin{proof}
+Take the directed triangle. Cancelling adjacent repeats gives
+\[
+ [a,b][b,c][c,a]=abab\,bcbc\,caca=abacbaca.
+\]
+Let $V$ be the span of the basic tensors indexed by strings $i\,j\,i\,k\,j\,i\,k\,i$ with $i,j,k$ distinct. Project onto $V$ by killing all other basic tensors. This diagonal projection preserves every grade and commutes with $S_N$. The occurring grades form one orbit. On the grade of the directed triangle $1\to2\to3\to1$, for example, the triples $(i,j,k)$ are precisely $(1,2,3),(2,3,1),(3,1,2)$ by Lemma~\ref{edges}. These are permuted cyclically. The unused letters act trivially on these strings. Thus $End(V)$ is the commutant of the regular cyclic action on $3$ points, namely
+\[
+ \left\{\begin{pmatrix}x&y&z\\z&x&y\\y&z&x\end{pmatrix}\ \Big|\ x,y,z\in\mathbb Q\right\}
+ \simeq\mathbb Q[t]/(t^3-1)
+ \simeq\mathbb Q\times\mathbb Q(\sqrt{-3}).
+\]
+Here $t$ acts by cyclic permutation, and $t^3-1=(t-1)(t^2+t+1)$. The quadratic factor is irreducible over $\mathbb Q$. This corner therefore cannot occur in a product of rational matrix algebras.
+\end{proof}
+
+Even over a field containing the character values there can be an obstruction. For example take $L=Q_8$, the quaternion group. In its rational group algebra the idempotent $(1-z)/2$, with $z$ the central element of order $2$, gives the Hamilton quaternion algebra, a division algebra by its norm. Thus even a rational character need not have a rational model.
+
+\begin{cor}\label{cyclo}
+For a field $F$ of characteristic zero the following are equivalent.
+\begin{enumerate}
+\item All easy families split over $F$.
+\item The family $(G_N)$ of Theorem~\ref{universal} splits over $F$.
+\item $F$ contains all roots of unity.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+Apply Theorem~\ref{universal} to the cyclic groups, for which $F[C_m]=F[t]/(t^m-1)$. The converse follows from Corollary~\ref{bound}.
+\end{proof}
+
+At a fixed matrix size we have an exact answer for the family just constructed. It is convenient to write $b_N=lcm(1,\ldots,N)$.
+
+\begin{thm}\label{exactfield}
+All the tensor powers of the fundamental representation of $G_N$ split over $F$ if and only if $F$ contains a primitive $b_N$-th root of unity.
+\end{thm}
+\begin{proof}
+Every grade stabilizer is contained in $S_N$, so sufficiency follows from Brauer's theorem and Theorem~\ref{orbits}. Conversely, for $3\leq m\leq N$ put an oriented $m$-cycle on the first $m$ vertices. By Lemma~\ref{edges} the corresponding stabilizer is
+\[
+ C_m\times S_{N-m},
+\]
+where the second factor permutes the unused letters. Its group algebra has $F[C_m]$ as a quotient. Thus splitting requires every $m$-th root of unity for $3\leq m\leq N$. The roots of orders $1,2$ already belong to $F$.
+\end{proof}
+
+At $N=3$ we can go further and decide splitting for each tensor power separately. By a nonsplit factor we mean a simple factor of the rational centralizer which is not a matrix algebra over $\mathbb Q$.
+
+\begin{thm}\label{threshold}
+For $G_3$ over $\mathbb Q$ the number of nonsplit factors of $End(u^{\otimes k})$ is
+\[
+ \begin{cases}
+ 0&\text{for odd }k\text{ or }k<8,\\
+ 1&\text{for }k=8,10,\\
+ 3&\text{for even }k\geq12 .
+ \end{cases}
+\]
+They are matrix algebras over $\mathbb Q(\sqrt{-3})$. At $k=8$ the unique nonsplit factor is this field itself.
+\end{thm}
+\begin{proof}
+Among subgroups of $S_3$ only $C_3$ fails to split over $\mathbb Q$. It acts freely on nonempty strings. Thus by Theorem~\ref{orbits} each orbit of grades with stabilizer $C_3$ occurring at length $k$ gives exactly one nonsplit factor, of matrix size $\dim(V_g)/3$.
+
+Use the cube of Lemma~\ref{edges}, with vertices the subsets of $\{1,2,3\}$ and all edges oriented towards increasing cardinality. A path from the origin with $C_3$-invariant chain modulo $3$ must end at the origin. Indeed the $3$ coefficients at the origin are equal, so its boundary at the origin is zero modulo $3$. In particular $k$ is even.
+
+The edges between levels $1$ and $2$ form a hexagon with $2$ orbits of size $3$ under cyclic permutation. Write $c,d$ for their coefficients. The cycle condition gives the common coefficient $c+d$ on the edges at both ends of the cube. Transpositions exchange $c,d$, so we want the unordered pairs of distinct elements of $\mathbb F_3$.
+
+For $\{1,-1\}$ we must traverse the whole hexagon, with at least one step to reach it and one to return. At length $8$ we have exactly $3$ choices of entry vertex for each of the $2$ directions, giving the factor in the statement.
+
+For $\{0,1\}$ and $\{0,-1\}$ the support consists of $3$ disjoint paths apart from their common endpoints, each going from the origin to its antipode in $3$ steps. Across each of the $3$ cuts between successive levels the integral net flow is zero. At least $3$ edges are used there, so at least $4$ steps are needed by parity. Length $12$ is attained by going out along $2$ different paths in turn, returning both times along the third, or reversing the walk. Finally repeated letters in pairs increase any length by $2$ without changing the grade.
+\end{proof}
+
+\section{Forms of the fundamental pair}
+
+Fix $N\geq3$ and an algebraic closure $\Omega$ of $F$. We now ask how many different Hopf algebras over $F$ give the same easy quantum group over $\Omega$. To begin with, we keep track of the fundamental comodule $u$ as well.
+
+An $F$-form of the pair consists of a Hopf algebra over $F$ and an $N$-dimensional comodule which together become isomorphic over $\Omega$ to the given Hopf algebra and $u$. We allow a change of basis of the comodule in such an isomorphism. The original partition relations give one form, called the standard form.
+
+Which changes of basis preserve the relations? On a tensor product described by a word $w$, a matrix $P\in GL_N(\Omega)$ acts by $P$ on ordinary factors and $(P^{-1})^t$ on dual factors. Denote this action by $P^w$. If $U_w$ is the span of the prescribed partition vectors on $w$, put
+\[
+ R=\{P\in GL_N(\Omega)\mid P^w U_w=U_w\text{ for every }w\}.
+\]
+This group is defined over $F$. We write $H^1(F,R)$ for the set of continuous Galois cocycles in $R$ up to equivalence, using the discrete topology on its $\Omega$-points, as in Serre \cite{galois}.
+
+\begin{prop}\label{normal}
+The forms of the pair are classified by $H^1(F,R)$. If we remember only the isomorphism class $[u]$, the group of Hopf automorphisms preserving it is
+\[
+ R/End(u)^\times,
+\]
+where $End(u)^\times$ is the group of invertible intertwiners of $u$.
+\end{prop}
+\begin{proof}
+A pair automorphism with linear part $P$ must send $u$ to $P^{-1}uP$. Its value on the dual follows by the antipode. Theorem~\ref{dual} and bending legs show that this substitution and its inverse preserve the relations exactly when $P\in R$. The substitution fixes $u$ exactly when $P$ commutes with $u$.
+
+Identify a form over $\Omega$ with the original pair. Comparing this identification with its Galois translates gives a cocycle in $R$. Conversely twist the semilinear action on both the Hopf algebra and the vector space by this cocycle and take fixed points. Galois descent gives the pair, and changing the identification changes the cocycle by a coboundary. This works over a finite Galois extension at a time, since the Hopf algebra is finitely generated and the comodule finite dimensional.
+\end{proof}
+
+Let $L$ be the line spanned by $\mathbf 1=(1,\ldots,1)^t$ and $J=\mathbf 1\mathbf 1^t$ the all-ones matrix. If a singleton occurs, doubling it gives the $2$ separate singletons of signs $-,+$. Thus
+\[
+ End(u)=
+ \begin{cases}
+ \Omega I&\text{without singletons},\\
+ \Omega I+\Omega J&\text{with singletons}.
+ \end{cases}
+\]
+In the second case the projections $J/N$ and $I-J/N$ have distinct ranks $1,N-1$. Conjugation by $R$ therefore fixes each of them and preserves both $L$ and the hyperplane $L^\perp$.
+
+\begin{thm}\label{contforms}
+For a continuous category let $E=\Omega^N$ without singletons and $E=L^\perp$ with singletons. If some pair has equal signs, let $B=GO(E)$ be the group preserving the dot product up to a scalar. Otherwise let $B=GL(E)$. We have
+\[
+ R=\begin{cases}
+ B&\text{without singletons},\\
+ GL(L)\times B&\text{with singletons}.
+ \end{cases}
+\]
+For $B=GO(E)$ the forms of the pair correspond to nonsingular quadratic forms of dimension $\dim E$ up to similarity. For $B=GL(E)$ there is just one form.
+\end{thm}
+\begin{proof}
+An opposite-sign pair is the identity tensor. An equal-sign pair is the metric or its inverse. Without singletons this proves sufficiency. With singletons the parts of the metric on $L$ and $L^\perp$ can be scaled separately. Indeed the projection $J/N$ on one leg of a pair replaces it, up to a scalar, by $2$ singletons. Expanding one pair at a time proves sufficiency here too.
+
+For necessity take a row with an equal-sign pair. The subgroup $O(E)$, acting trivially on $L$ when present, fixes every prescribed row. Therefore it fixes the transformed row for any $P\in R$. Group its tensor factors by blocks. Since we have a simple tensor of nonzero block vectors, each transformed block spans a stable line. Project both legs of the equal-sign pair onto $E$ or its dual. The resulting symmetric tensor still spans a nonzero stable line.
+
+In an orthonormal basis the only such line is the metric line. Indeed diagonal sign changes leave the choice of a diagonal tensor or a single off-diagonal symmetric pair. Permutations force constant diagonal entries and exclude the second possibility in dimension at least $3$. In dimension $2$ the $2$ extra candidates are the traceless diagonal and the off-diagonal lines. A rotation by $45$ degrees interchanges them. Thus the restriction of $P$ is a similitude.
+
+Finally $H^1(F,GL_d)=1$ by Hilbert 90. A similitude group is the stabilizer of the line of a nonsingular quadratic form. All such lines are conjugate over $\Omega$, so the same vanishing identifies its cohomology with the rational orbits of these lines.
+\end{proof}
+
+With the numbering of \cite{list} the result reads as follows.
+\[
+\begin{array}{ccl}
+\toprule
+ \text{Series}&\dim E&\text{Parameter}\\
+\midrule
+ 1,2,3,5&N&\text{quadratic form up to similarity}\\
+ 4,6,7&N&\text{none}\\
+ 8,9,11&N-1&\text{quadratic form up to similarity}\\
+ 10,12&N-1&\text{none}\\
+\bottomrule
+\end{array}
+\]
+In rule $T$ an equal-sign pair occurs by taking heights differing by one period. For instance pair the first $m$ positive steps with the next $m$ in order and append the reflected copy to obtain charge zero. Crossings occur only at different residues in this construction, as allowed in the pairing series. With singletons one can instead pad a single pair to the desired heights and return to zero. In rule $O$ use the crossing pairing of $+ - + -$ joining positions $1,3$ and $2,4$, or use singletons at the $2$ negative steps.
+
+For $B_N^+$ the standard form on $L^\perp$ is the restriction of the dot product to $\sum x_i=0$. In the basis $e_i-e_N$ it has matrix $I+J$ of size $N-1$, with determinant $N$. This explains the arithmetic comparison with $O_{N-1}^+$ in \cite{fields}.
+
+\section{Forms in the monomial case}
+
+We now assume that the alternating $4$-block belongs to the category. By the dichotomy in \cite{list} this covers every remaining category. The charge $c(B)$ of a block $B$ is its number of plus signs minus its number of minus signs. Let $s$ be the greatest common divisor of all block charges, with $s=0$ when all charges vanish.
+
+For $s=0$, corresponding to the infinite reflection parameter, take $D_0$ to be the group of all invertible diagonal matrices. For $s>0$ put
+\[
+ D_s=\{P\in D_0\mid P^s\text{ is scalar}\}.
+\]
+In particular $D_1$ consists of scalars. To recover the coordinate axes we only need the endomorphisms in length $2$.
+
+\begin{lem}\label{axes}
+If no singleton occurs, each element of $R$ is a product of a diagonal matrix and a permutation matrix.
+\end{lem}
+\begin{proof}
+Identify $\Omega^N\otimes(\Omega^N)^*$ with $M_N(\Omega)$. On it $P$ acts by conjugation. Since no singleton occurs, the possible partitions of the $4$ legs are the $3$ pairings and the one-block partition. Thus the endomorphism algebra is spanned by
+\[
+ X\to X,\qquad X\to Tr(X)I,\qquad X\to diag(X),
+\]
+and possibly $X\to X^t$. The first $2$ maps are always present by duality and the third is the alternating block.
+
+These maps commute. The joint eigenspaces are the scalars, the traceless diagonal matrices and the off-diagonal matrices. In the presence of transpose the last summand splits into symmetric and skew parts. The primitive idempotent of rank $N-1$ is unique since the other ranks are $1$ and either $N(N-1)$ or $2$ copies of $N(N-1)/2$. Its image must be preserved. Together with the scalars this recovers the diagonal algebra. Its primitive idempotents give the coordinate axes.
+\end{proof}
+
+A matrix evaluating the defining relations at scalars will be called a classical point. Every permutation matrix is such a point. Every element of $R$ normalizes the classical points by Proposition~\ref{normal}.
+
+\begin{thm}\label{mono}
+For monomial categories, with $N\geq3$, we have
+\[
+ R=\begin{cases}
+ D_s\rtimes S_N&\text{without singletons},\\
+ (\Omega^\times\times\Omega^\times)\times S_N&\text{with singletons},
+ \end{cases}
+\]
+where the $2$ scalars act on $L$ and $L^\perp$ respectively. With singletons we have $s=1$.
+\end{thm}
+\begin{proof}
+Without singletons we can remove a permutation by Lemma~\ref{axes} and take $P=diag(d_1,\ldots,d_N)$. Conjugate $(ij)$ by $P$ and multiply by $(ij)$. The resulting diagonal classical point has entries $d_i/d_j,d_j/d_i$ and ones elsewhere. For any diagonal point $diag(t_i)$, fixing a row requires
+\[
+ \prod_B t_{f(B)}^{c(B)}=1
+\]
+for every assignment $f$ of indices to blocks. Varying one block and comparing with a third coordinate equal to one gives $(d_i/d_j)^{c(B)}=1$. This gives $P\in D_s$. Conversely a member of $D_s$ scales every prescribed row, since the displayed product is independent of the assignment. This proves the first line.
+
+With singletons the alternating block forces a classical point to be monomial, since its conjugation preserves the diagonal subspace by the diagonal projection. Preservation of $L$ makes the point a scalar times a permutation. If $P\in R$, the conjugate of any transposition is therefore $\lambda Q$ with $Q$ a permutation. Squaring gives $\lambda=\pm1$ and $Q^2=1$. The minus sign would require $N-1$ negative eigenvalues for $Q$, impossible for a permutation involution. Hence the image is again a transposition.
+
+An automorphism of $S_N$ taking transpositions to transpositions is inner. Indeed the images of $(1i)$, $2\leq i\leq N$, are pairwise intersecting edges generating $S_N$. They form a star, since the only other possibility is a triangle, which fails to generate for $N\geq4$. After removing a permutation, $P$ commutes with $S_N$ and so is in $(\Omega I+\Omega J)^\times$. These matrices already commute with $u$. This proves both inclusions.
+\end{proof}
+
+Over $F$ the $N$ coordinate axes can be permuted by Galois. Such a set of $N$ points corresponds to an \'etale algebra $K$ of degree $N$, a product of finite separable extensions of $F$ of total degree $N$. The axes correspond to the primitive idempotents of $K\otimes_F\Omega\simeq\Omega^N$.
+
+\begin{thm}\label{etale}
+The monomial pair forms in dimension $N\geq3$ correspond to degree $N$ \'etale algebras $K/F$, with the additional parameter
+\[
+ [\alpha]\in K^\times/(F^\times K^{\times s})
+\]
+when $s\geq2$. Thus we take a unit $\alpha$ up to multiplication by scalars and $s$-th powers. An isomorphism of the data is an algebra isomorphism carrying one class to the other.
+\end{thm}
+\begin{proof}
+The permutation part of a cocycle is a Galois action on $N$ letters, hence an \'etale algebra $K$. With this action fixed, the diagonal part is a cocycle for the correspondingly permuted torus or subgroup of it, modulo the action of $Aut_F K$. This follows by writing out the cocycle identity in a semidirect product.
+
+With singletons the $2$ scalar factors contribute nothing by Hilbert 90. Otherwise let $U_K$ be the torus of units of $K$ and $T_K$ its quotient by scalars. At $s=0$ the twisted diagonal group is $U_K$, with trivial first cohomology again by Hilbert 90. For $s>0$ we obtain the kernel in
+\[
+ 1\to D_s(K)\to U_K
+ \xrightarrow{x\to[x^s]}T_K\to1 .
+\]
+The map onto $T_K$ is surjective over $\Omega$. Since $U_K(F)=K^\times$ and $T_K(F)=K^\times/F^\times$, the cokernel on rational points gives
+\[
+ H^1(F,D_s(K))=K^\times/(F^\times K^{\times s}).
+\]
+This group is trivial for $s=1$.
+\end{proof}
+
+Here is how to write the tensors over $F$. Use $K$ as the underlying vector space. Over $\Omega$ take its primitive idempotents as basis and write $\alpha_i$ for the coordinates of $\alpha$. For a row $\pi$ let $\xi_f$ be the basis tensor obtained by giving every leg of the block $B$ the index $f(B)$, using the dual basis on minus legs. For $s>0$ replace the row vector by
+\[
+ \xi_\pi(\alpha)=\sum_f\left(\prod_{B\in\pi}\alpha_{f(B)}^{c(B)/s}\right)\xi_f,
+\]
+summing over all assignments of indices to blocks. For $s=0$ take every weight equal to one. Galois permutes the terms, so these tensors are defined over $F$.
+
+For $s>0$ this is the change of basis over $\Omega$ by $diag(\alpha_i^{1/s})$, realizing the connecting cocycle above. A scalar rescales each row, and an $s$-th power changes the basis over $F$. For $s=2$ the negative pair, when present, gives the form $Tr_{K/F}(\alpha^{-1}xy)$.
+
+For example, over $\mathbb R$ write $K=\mathbb R^r\times\mathbb C^q$, with $r+2q=N$. For odd $s$ all units have $s$-th roots, and at $s=0$ there is no further parameter. For even $s>0$ only the signs of the real coordinates matter. We can permute them and reverse them all simultaneously. Thus for fixed $r,q$ the number of pair forms is
+\[
+ \begin{cases}
+  1&s=0\text{ or }s\text{ odd},\\
+  1+\lfloor r/2\rfloor&s>0\text{ even}.
+ \end{cases}
+\]
+At $N=4$ and $s=2$ the choices $r=4,2,0$ give respectively $3,2,1$ possibilities.
+
+\section{The Brauer obstruction}
+
+So far we have descended both the Hopf algebra and the fundamental comodule $u$. Suppose we descend just the Hopf algebra, keeping the isomorphism class $[u]$ over $\Omega$. Does $u$ itself have a model over $F$?
+
+For instance, suppose $u$ is simple over $\Omega$. Choose isomorphisms from its Galois translates to $u$. By Schur's lemma the cocycle identity holds up to scalars. These form a $2$-cocycle, well defined up to a coboundary. Its Brauer class vanishes precisely when the isomorphisms can be chosen to give descent.
+
+We use the descriptions of forms of matrix algebras with involution in Knus, Merkurjev, Rost and Tignol \cite{kmrt}. For an abelian group $T$ write $T[s]$ for the kernel of multiplication by $s$, so $T[0]=T$.
+
+\begin{thm}\label{obstruct}
+For a continuous category take $E$ as in Theorem~\ref{contforms}. The forms preserving $[u]$ correspond to central simple algebras of degree $\dim E$, with an orthogonal involution in the similitude case. The comodule descends exactly when the algebra splits.
+
+For a monomial category choose an \'etale algebra $K$ of degree $N$. With singletons this suffices. Otherwise take a class in $H^1(F,T_K[s])$ up to automorphisms of $K$. For $s>0$ we have an exact sequence
+\[
+ 0\to K^\times/(F^\times K^{\times s})\to H^1(F,T_K[s])
+ \to Br(K/F)[s]\to0,
+\]
+where $Br(K/F)=\ker(Br(F)\to Br(K))$. For $s=0$ the parameter group is $Br(K/F)$. In both cases the image in the Brauer group is the obstruction to descending $u$.
+\end{thm}
+\begin{proof}
+By Proposition~\ref{normal} we compute $H^1$ for the quotient of $R$ by the invertible intertwiners. In the continuous case dividing out the scalars on each summand gives $PGL(E)$ or $PGO(E)$. These are the automorphism groups of the matrix algebra or of the matrix algebra with its adjoint involution. Lifting a projective cocycle to linear maps is exactly splitting the algebra. In the orthogonal case an involution on a split algebra is adjoint to a symmetric form unique up to similarity.
+
+In the monomial case with singletons the quotient is $S_N$. Without singletons let $T$ be the group of invertible diagonal matrices modulo scalars. The quotient is $T[s]\rtimes S_N$. After the permutation twist we have
+\[
+ 1\to\mathbb G_m\to U_K\to T_K\to1 .
+\]
+Hilbert 90 and the Brauer exact sequence give $H^1(F,T_K)=Br(K/F)$. The sequence for multiplication by $s$ on $T_K$ gives the asserted short exact sequence. Pulling back the displayed extension to $T_K[s]$ gives the group $D_s(K)$ of the preceding proof. Thus the boundary is exactly the obstruction to a lift.
+\end{proof}
+
+To present a nonsplit free orthogonal group as asked in \cite{fields}, we replace the generic matrix by a generic element of an algebra. This also handles the free general linear case.
+
+\begin{defn}
+Let $Z$ be a finite dimensional algebra with involution $\tau$. For a basis $z_i$ of $Z$ with dual basis $x_i$, put
+\[
+ X=\sum_i z_i\otimes x_i,\qquad X^\tau=\sum_i\tau(z_i)\otimes x_i .
+\]
+Define $\mathcal B(Z,\tau)$ by the generators $x_i$ and the relations
+\[
+ XX^\tau=X^\tau X=1
+\]
+read coefficient by coefficient in the basis $z_i$.
+\end{defn}
+
+For instance, take $Z=M_N(F)$ with the transpose and use the matrix units as basis. In this case
+\[
+ X=\sum_{i,j}E_{ij}\otimes x_{ij}
+\]
+is simply the matrix $(x_{ij})$. Thus $XX^\tau=1$ gives the orthogonality relations for the rows, and $X^\tau X=1$ gives those for the columns.
+
+In general $X$ is the canonical element in $Z\otimes Z^*$ and the free algebra on the $x_i$ is the tensor algebra of $Z^*$. Hence the presentation is independent of the basis. In the cases below the coproduct, counit and antipode are given by
+\[
+ (id\otimes\Delta)X=\sum_{i,j}z_i z_j\otimes x_i\otimes x_j,\qquad
+ (id\otimes\varepsilon)X=1,\qquad (id\otimes S)X=X^\tau,
+\]
+with $S$ extended antimultiplicatively. The $4$ inverse relations on $u,v$ define the free general linear group $GL_N^+$. Its coordinate algebra is Bichon's universal cosovereign Hopf algebra $H(I_N)$ \cite{bcos,bgal}.
+
+\begin{thm}\label{freeforms}
+For $N\geq2$ all Hopf forms of $O_N^+$ and $GL_N^+$ are given by $\mathcal B(Z,\tau)$, with the following data up to $F$-isomorphism.
+\begin{enumerate}
+\item For $O_N^+$ take a central simple algebra of degree $N$ with orthogonal involution.
+\item For $GL_N^+$ take an algebra central simple of degree $N$ over a quadratic \'etale center, componentwise in the split case, with an involution inducing the nonidentity automorphism of the center.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Over $\Omega$ the first pair is $(M_N,t)$ and gives the ordinary orthogonal relations. The second is $M_N\times M_N$ with $(A,B)^\tau=(B^t,A^t)$. Writing $X=(u,v)$ gives exactly the $4$ inverse relations. In both cases the Hopf formulas follow after this base change, hence over $F$.
+
+We check that every Hopf automorphism over $\Omega$ comes from an automorphism of the algebra with involution. In the orthogonal case the fusion rules are those of $SU_2$, see \cite{bichon,fields}. The fundamental simple is distinguished by having exactly $2$ summands in its product with its dual. In the free general linear case the simples are words on $2$ letters, and $r_w\otimes r_w^\vee$ has $|w|+1$ summands by the fusion rule of \cite{freeu,bcos}, one for each cancellation length. Thus an automorphism preserves the unordered pair of fundamental simples.
+
+To apply Bichon's fusion rule over $\Omega$ we need $I_N$ to be generic. This means that neither root of $q^2-Nq+1=0$ has order at least $3$ as a root of unity. Both roots are $1$ for $N=2$, and neither is a root of unity for $N>2$.
+
+The orthogonal automorphism group is $PGO_N$ by the invariant metric line. The automorphisms fixing the first free general linear simple give $PGL_N$, with the remaining ones obtained by interchanging $u,v$. This interchange acts by inverse transpose. These are precisely the automorphisms of the $2$ split algebra pairs. To see the identification directly, an automorphism $\beta$ of the algebra with involution acts on generators by $\lambda\to\lambda\circ\beta^{-1}$ for $\lambda\in Z^*$. On the split matrices this gives the conjugations and interchange just computed. Descent now proves the assertion, including uniqueness.
+\end{proof}
+
+For example, with $Z=M_N(F)$ and $\tau(Y)=Q^{-1}Y^t Q$ for a nonsingular symmetric matrix $Q$, the first presentation says that $Q^{-1}u^t Q$ is the inverse of $u$. For nonsplit $Z$ the presentation still makes sense, although a generating matrix of size $N$ may no longer exist over $F$.
+
+We can measure this failure precisely for $O_N^+$. The Brauer class calculation below is the analogue of the calculation of Tits algebras for reductive groups, see Knus, Merkurjev, Rost and Tignol \cite{kmrt} and Tits \cite{tits}. Recall that the index of a central simple algebra $Z=M_l(\Delta)$ over $F$ is the degree of the division algebra $\Delta$. By a generating matrix we mean a corepresentation whose entries and those of its inverse generate the Hopf algebra.
+
+\begin{thm}\label{size}
+For a degree $N\geq2$ central simple algebra $Z$ with orthogonal involution $\tau$, the smallest size of a generating matrix for $\mathcal B(Z,\tau)$ is
+\[
+ N\,ind(Z).
+\]
+In particular a real form with underlying algebra $M_{N/2}(\mathbb H)$ requires size $2N$.
+\end{thm}
+\begin{proof}
+Over $\Omega$ denote the simple comodules of $O_N^+$ by $r_j$, with $r_0=1$, $r_1=u$. By the fusion rules $r_j$ occurs once at the top of $u^{\otimes j}$ and is absent at smaller lengths. The dimensions $n_j=\dim r_j$ satisfy
+\[
+ n_0=1,\quad n_1=N,\qquad n_{j+1}=Nn_j-n_{j-1},
+\]
+so they are strictly increasing. All the simple coefficient coalgebras are Galois stable, since the automorphisms preserve $u$ and the fusion rule singles out each successive constituent.
+
+Let $Z_j$ be the algebra dual to the descended coefficient coalgebra of $r_j$. It is central simple of degree $n_j$. We claim that $[Z_j]=j[Z]$ in $Br(F)$. Indeed lift the projective similitude cocycle defining the form to matrices $P_\gamma$. The semilinear maps $P_\gamma\gamma$ on the geometric fundamental space compose up to scalars $c(\gamma,\delta)$ representing $[Z]$, with the convention that $Z_1=Z$. On its $j$-th tensor power they compose up to $c(\gamma,\delta)^j$. The unique top summand is preserved by these maps, and restriction gives the same scalar factors there. Descent of its endomorphism algebra by conjugation proves the claim. The opposite conventions for the Brauer class agree here since $\tau$ identifies $Z$ with $Z^{opp}$.
+
+The simple module of $Z_j$ has dimension $n_j\,ind(Z_j)$ over $F$. For odd $j$ the index is $ind(Z)$, since $2[Z]=0$. Any generating matrix must contain an odd constituent. Indeed the scalar sign subgroup acts by $(-1)^j$ on $r_j$, so the even coefficients and their antipodes cannot generate. This proves the lower bound. Conversely the simple module of $Z_1$ gives a comodule whose coefficient space is the full dual of $Z_1$, by faithfulness. These coefficients generate by the presentation, proving equality.
+\end{proof}
+
+\section{Permutations and reflections}
+
+A set of $N$ points has function algebra $F^N$. To allow Galois to permute the points, replace $F^N$ by an \'etale algebra $K$ of degree $N$. Write $A_K$ for the universal Hopf algebra with $S^2=id$ coacting on $K$ and preserving multiplication, unit and trace. This construction is due in the split setting to Wang and Bichon, see \cite{bper,fields,wang}. Over a splitting field the primitive idempotent basis gives a magic matrix. Indeed multiplication gives orthogonal idempotents in each row, and unit and trace give both sums. Hence $u^tu=1$, so $S(u)=u^t$, giving the column relations too. Thus $A_K$ is a form of $\mathcal O(S_N^+)$.
+
+\begin{thm}\label{perm}
+For $N\geq3$ the Hopf automorphisms of $\mathcal O(S_N^+)$ over $\Omega$ are exactly simultaneous permutations of the rows and columns. Every Hopf form is $A_K$ for a unique isomorphism class of $K$, including when $N=6$.
+\end{thm}
+\begin{proof}
+For $N\geq4$ the fusion rules of \cite{generic} are those of $SO_3$. The simples $r_j$, $j\geq0$, have
+\[
+ u=1\oplus r_1,\qquad r_j\otimes r_j=\bigoplus_{i=0}^{2j}r_i .
+\]
+The number of summands distinguishes $r_1$, hence the class of $u$ is fixed. Theorems~\ref{mono} and \ref{obstruct} now give the constant automorphism group $S_N$ and the \'etale parameter. Over the splitting field the descent on the idempotents permutes the corresponding rows and columns, so the resulting form is $A_K$. For $N=3$ we have the ordinary permutation group, all of whose automorphisms are inner.
+\end{proof}
+
+The compact case at $N=4$ was treated by J\'oziak \cite{joziak}. At $N=6$ the essential point is that conjugation on the permutation representation preserves the rank of $g-I$, hence preserves transpositions. The outer automorphism cannot occur. In particular $2$ nonisomorphic twin sextic algebras remain distinct after quantum permutation.
+
+\begin{prop}\label{real}
+Every $A_K$ has an involutive algebra anti-automorphism which is a coalgebra automorphism and fixes the coefficients of the coaction in any $F$-basis. For $F=\mathbb R$ and $N\geq3$ the resulting star on the complexification has positive Haar functional exactly for $K=\mathbb R^N$.
+\end{prop}
+\begin{proof}
+Word reversal fixing the magic entries preserves the defining relations and coproduct and commutes with relabelings. It therefore descends. For the real form with conjugation permutation $\sigma$, compose reversal with the real structure. In the idempotent basis this gives $u_{ij}^*=u_{\sigma(i)\sigma(j)}$. If $j=\sigma(i)\ne i$, set $x=u_{ii}-u_{jj}$. Then $x^*=-x$ and
+\[
+ h(x^*x)=-\frac{2}{N}+\frac{2}{N(N-1)}<0 .
+\]
+Indeed the projections have mean $1/N$, and the product at distinct rows and columns has mean $1/(N(N-1))$ by the row sums and permutation invariance. The split case gives the usual compact star.
+\end{proof}
+
+We turn to the free reflection groups $H_N^{s+}$ for $2\leq s<\infty$. Write $\mathbb Z_s$ for the integers modulo $s$. The entries of $u$ are normal partial isometries with $s$-th power equal to the support projection, the supports forming a magic matrix. In this description over a field the negative entry is the inverse on the support, namely the $(s-1)$-st power. Equivalently one uses the noncrossing partitions with each block charge divisible by $s$, see \cite{reflection,list}.
+
+For $s=2$ the fundamental comodule is self-dual. For $s>2$ it has a distinct dual obtained by inverting each entry on its support. More generally, replacing each entry by its $a$-th power for a unit $a$ modulo $s$ gives another generating matrix. We will see that this accounts for all possible images of the fundamental comodule up to equivalence.
+
+\begin{thm}\label{reflection}
+Let $T$ be the diagonal torus modulo scalars. For $N\geq4$ and $2\leq s<\infty$ the Hopf automorphism group of $H_N^{s+}$ over $\Omega$ is
+\[
+ (T[s]\rtimes S_N)\rtimes\mathbb Z_s^\times ,
+\]
+where the units act by powering on $T[s]$ and trivially on $S_N$. The identification respects the Galois action. In particular for $H_N^+$ all Hopf forms are given by Theorem~\ref{obstruct} at $s=2$.
+\end{thm}
+\begin{proof}
+By the fusion rules of \cite{reflection} the simple comodules are indexed by words on $\mathbb Z_s$. The empty word gives the unit. A nonzero letter $a$ gives the matrix $(u_{ij}^a)$, and $0$ gives the support matrix with the trivial summand removed.
+
+Write $d(x)$ for the dimension associated to a word $x$, and put $\delta(a)=1$ for $a=0$ and $0$ otherwise. Thus $d(a)=N-\delta(a)$. For a word $x=yb$ ending in the letter $b$ the fusion rule gives
+\[
+ d(x)d(a)=d(xa)+d(y(b+a))+\delta(b+a)d(y),
+\]
+where $y(b+a)$ means appending the letter $b+a$ to $y$. We claim that $d(yc)+\delta(c)d(y)$ is independent of $c$. This holds for the empty prefix $y$. Assuming it for $y$, we can replace $b+a$ by $b$ in the last $2$ terms together, giving
+\[
+ d(xa)=(N-1-\delta(a))d(x)-\delta(b)d(y).
+\]
+This proves the claim for $x$. The minimum at length $2$ is $N^2-3N+1>N$, and dimensions strictly increase on appending letters since $N-2\geq2$.
+
+Thus $u$ must go to a nonzero letter $a$. Restricting to the scalar subgroup of $s$-th roots of unity shows that this letter can generate only when $a$ is a unit. Conversely the entrywise $a$-th power defines an automorphism for such $a$. Products of different terms in the coproduct expansion vanish by orthogonality of supports, so the map is a Hopf map, with inverse given by the inverse exponent.
+
+The stabilizer of $[u]$ is $T[s]\rtimes S_N$ by Theorem~\ref{mono}. Use the exponent $a^{-1}$ for the section at $a$. Conjugating a diagonal substitution by this section raises its ratios to power $a$, and permutations commute with powering. All the power maps are rational.
+\end{proof}
+
+To obtain the Hopf forms choose an \'etale algebra $K$ of degree $N$ and a continuous character $\chi:Gal(\Omega/F)\to\mathbb Z_s^\times$. Take the first cohomology of $T_K[s]$ with its Galois action further twisted by powering by $\chi$, modulo $Aut_F K$ and the units. This follows by the same semidirect product calculation as in Theorem~\ref{etale}.
+
+\section{Moments and character laws}
+
+We return to the standard rational form. Let $U$ be a self-dual generating comodule, for instance $u$ in the orthogonal case and $u\oplus u^\vee$ in general. By generating we mean that every geometric simple occurs in some tensor power. Use its character $x=Tr(U)$ and put
+\[
+ m_k=h(x^k),\qquad M(t)=\sum_{k\geq0}m_k t^k .
+\]
+These integers are dimensions of fixed spaces. Thus we can study the same sequence over any field of characteristic zero. The choice of a self-dual generator matters here. For instance the positive moments of the fundamental character of $GL_N^+$ all vanish.
+
+\begin{thm}\label{rational}
+The ordinary moment series $M$ of a self-dual generator is rational if and only if the Hopf algebra is finite dimensional. In the infinite dimensional case
+\[
+ \det(m_{i+j})_{0\leq i,j\leq k}>0
+\]
+as an integer for every $k\geq0$.
+\end{thm}
+\begin{proof}
+Over an algebraic closure, let $b_i$ be the vector of multiplicities of the simple constituents in $U^{\otimes i}$. By duality
+\[
+ m_{i+j}=\dim Hom(U^{\otimes i},U^{\otimes j})=\langle b_i,b_j\rangle .
+\]
+The vectors are obtained by iterating the fusion matrix of $U$ on the trivial vector. In finite dimension there are finitely many simples, hence a linear recurrence by Cayley-Hamilton.
+
+Conversely, a first dependence among the $b_i$ confines all the iterates to the span of finitely many such vectors. Their supports have finite union, contradicting generation if there are infinitely many simples. Thus in the infinite case all the displayed Gram determinants are positive. A rational series has coefficients satisfying an eventual linear recurrence and so its infinite Hankel matrix has finite rank. This proves the claim.
+\end{proof}
+
+For the group-theoretical categories of Section 5 the moments count walks. To each permutation $\sigma\in S_N$ associate the walk on $\Gamma_N$ which allows a step from $g$ to $a_i g$ for every letter $i$ fixed by $\sigma$. Its matrix $B_\sigma$ acts on the group basis by
+\[
+ B_\sigma(g)=\sum_{i:\,\sigma(i)=i}a_i g.
+\]
+For the identity permutation all $N$ steps are allowed. A permutation without fixed points gives the zero matrix. When $\Gamma_N$ is finite, these are symmetric integer matrices since each $a_i$ is an involution.
+
+\begin{prop}\label{walk}
+For a group-theoretical category with $\Gamma_N$ finite, the main character has moments
+\[
+ m_k=\frac{1}{N!\,|\Gamma_N|}\sum_{\sigma\in S_N}Tr(B_\sigma^k).
+\]
+In particular its law is a finite sum of point masses with rational weights at algebraic integers.
+\end{prop}
+\begin{proof}
+The exact equality patterns giving invariant vectors are the orbits of strings reading $1$ in $\Gamma_N$. Orbit counting tells us to average the number of such strings fixed by $\sigma$. The fixed strings use only the letters fixed by $\sigma$. Consequently, if $r_k(\sigma)$ counts the walks of length $k$ from $1$ back to $1$, then
+\[
+ m_k=\frac{1}{N!}\sum_{\sigma\in S_N}r_k(\sigma).
+\]
+This holds even for infinite $\Gamma_N$. In the finite case the number of returns is the same at each starting point, by right translation. Thus $Tr(B_\sigma^k)=|\Gamma_N|r_k(\sigma)$, proving the formula. Diagonalization gives the last assertion.
+
+\end{proof}
+
+Let us spell this out for $G_3$. The identity permutation allows the full walk. Each of the $3$ transpositions leaves just one letter, so we return precisely at even lengths. The $2$ remaining permutations allow no steps. Thus for $k\geq1$ we get
+\[
+ m_k=\begin{cases}
+ (r_k(id)+3)/6&\text{for even }k,\\
+ r_k(id)/6&\text{for odd }k.
+ \end{cases}
+\]
+For instance $r_2(id)=3$, since a return in $2$ steps requires repeating a letter. The moment sequence begins with
+\[
+ 1,\ 0,\ 1,\ 0,\ 3,\ 0,\ 15,\ 0,\ 91.
+\]
+To find the whole law we use the cube description of Lemma~\ref{edges}. The matrix of the walk on all $3$ letters has size $1944$, but a Fourier transform reduces it to matrices of size $8$.
+
+\begin{prop}\label{cubewalk}
+The law $\mu$ of the main character of $G_3$ has exactly $63$ atoms. The masses at the $2$ signs of $\sqrt3$ and $\sqrt7$ are
+\[
+ \mu(\{\varepsilon\sqrt3\})=\frac{42}{11664},\qquad
+ \mu(\{\varepsilon\sqrt7\})=\frac{22}{11664},
+\]
+for each $\varepsilon\in\{1,-1\}$. The support also contains all roots of $x^3-x^2-5x+3$.
+\end{prop}
+\begin{proof}
+Use right multiplication, conjugate to left multiplication by inversion. Over each vertex of the cube the paths modulo the relation of Lemma~\ref{edges} form a copy of the group $H=H_1(Q_3,\mathbb F_3)$, once we choose a reference path from the origin. Use the paths in a spanning tree. Following a tree edge does not change the $H$ coordinate. Each remaining edge adds the class of its fundamental cycle, with the opposite class in the reverse direction. These $5$ cycles form a basis.
+
+Fourier transformation on $H$ therefore gives $3^5$ weighted cube matrices, with weights $1$ on the tree and arbitrary third roots of unity on the other edges, conjugated in the reverse direction. Index the even vertices by $0,1,2,3$ and the odd vertices by their antipodes. The cube is the complete bipartite graph minus the diagonal matching. With $w=e^{2\pi i/3}$ the matrices become
+\[
+ \begin{pmatrix}0&B\\ B^*&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 0&1&1&1\\
+ 1&0&1&a\\
+ 1&b&0&c\\
+ 1&d&e&0
+ \end{pmatrix},\qquad a,b,c,d,e\in\{1,w,w^2\}.
+\]
+Indeed the $7$ displayed ones give a spanning tree. For $(a,b,c,d,e)=(1,1,w,1,w^2)$ the matrix $B$ is Hermitian and
+\[
+ \det(xI-B)=(x+1)(x^3-x^2-5x+3).
+\]
+Its eigenvectors give eigenvectors of the full block by taking equal components. Thus the cubic roots occur already in this one block.
+
+Here is the complete finite calculation. Write $\det(yI-BB^*)=y^4-12y^3+Ay^2-Dy+C$. The multiplicities $m$ of the triples are
+\[
+\begin{array}{rrrr@{\qquad}rrrr}
+\toprule
+ A&D&C&m&A&D&C&m\\
+\midrule
+ 30&28&9&1 &42&43&3&48\\
+ 36&28&3&24&42&40&9&12\\
+ 36&16&0&6 &45&55&12&48\\
+ 39&28&0&16&45&52&9&12\\
+ 39&22&3&24&48&76&39&12\\
+ 42&52&21&6&48&73&36&8\\
+ 42&49&9&24&48&64&0&2\\
+\bottomrule
+\end{array}
+\]
+To reproduce the table, for each of the $243$ choices sum the squared absolute values of all minors of sizes $2,3,4$ respectively, by Cauchy-Binet. A minor $u+vw+zw^2$ has squared absolute value $u^2+v^2+z^2-uv-vz-zu$. Thus only integer arithmetic is needed.
+
+Let $P$ be the product of the $14$ distinct quartics in the table. The Euclidean algorithm gives $\deg\gcd(P,P')=24$, so there are $56-24=32$ distinct squared eigenvalues, including $0,1,3,7,9$. Each positive one gives both signs. The $3$ transpositions in $S_3$ contribute only $\pm1$ and the $2$ cycles of length $3$ contribute $0$. Thus the number of atoms is $2\cdot32-1=63$. The roots $3,7$ are simple in each quartic containing them. Summing the corresponding multiplicities gives $42,22$, and Proposition~\ref{walk} gives the stated masses.
+\end{proof}
+
+The calculation is included in \texttt{spectrum.py}. The script \texttt{gamma.py} verifies the moments above separately by counting orbits of strings and by counting returns of walks.
+
+The simplest infinite families give Catalan numbers. To recall the normalization, put $C_k=\frac{1}{k+1}\binom{2k}{k}$. For $O_N^+$ with $N\geq2$ the odd moments vanish and $m_{2k}=C_k$. For $S_N^+$ with $N\geq4$ one has $m_k=C_k$. These are the semicircle and free Poisson laws of parameter $1$, see \cite{generic,fields}. Their series satisfy respectively
+\[
+ M=1+t^2M^2,\qquad M=1+tM^2.
+\]
+We wish to decide whether these laws have bounded $p$-adic realizations after a change of scale. In the next section the series variable will be replaced by its inverse.
+
+\section{Bounded p-adic measures}
+
+Write $C=\mathbb C_p$, with $|p|=p^{-1}$. A bounded measure $\mu$ on $\mathbb Z_p$ is a continuous $C$-linear functional on $C(\mathbb Z_p,C)$ with the supremum norm. We use integral notation. We are interested in
+\[
+ M(t)=\sum_{k\geq0}\left(\int x^k\,d\mu(x)\right)t^k,\qquad
+ G(z)=\int\frac{d\mu(x)}{z-x}.
+\]
+The second function is the $p$-adic Cauchy transform, studied by Barsky \cite{barsky} for measures and by Vishik \cite{vishik} for distributions. We will only need its expansion $G(z)=z^{-1}M(z^{-1})$ at infinity.
+
+Recall from Stanley \cite{stanley} that a series is D-finite when its derivatives span a finite dimensional space over the rational function field. Equivalently it satisfies a nonzero homogeneous linear differential equation with polynomial coefficients. This property is unchanged by passing from $M$ to $G$, by the chain rule. An algebraic series is D-finite, since the finite extension it generates is stable under derivation in characteristic zero.
+
+The difference between bounded measures and more general distributions is important here. We will localize a differential equation to an arbitrary clopen set.
+
+\begin{lem}\label{local}
+For a clopen subset $B$ of $\mathbb Z_p$ there are polynomials $P_n$ with coefficients in $C$ such that
+\[
+ P_n\to1_B,\qquad P_n^{(j)}\to0\quad(j\geq1)
+\]
+uniformly on $\mathbb Z_p$ for every fixed derivative order.
+\end{lem}
+\begin{proof}
+By Mahler's theorem \cite{mahler} choose a polynomial $P$ with $\|P-1_B\|_\infty<1$. Put $P_n=P^{p^n}$. Off $B$ these powers converge uniformly to zero. On $B$ use
+\[
+ |(1+u)^p-1|\leq\max(p^{-1}|u|,|u|^p)
+\]
+for $|u|<1$. Iteration gives uniform convergence to one.
+
+For $j\geq1$ start with $P_n'=p^nP^{p^n-1}P'$. After $j-1$ more differentiations the factor $p^n$ remains. All further numerical coefficients are integers. At most $j$ factors are differentiated, each to order at most $j$, and the others have norm at most one. The ultrametric inequality gives a bound $C_jp^{-n}$ with $C_j$ independent of $n$.
+\end{proof}
+
+The leading coefficient of a differential equation now tells us where the measure can live.
+
+\begin{thm}\label{padic}
+A bounded $C$-valued measure on $\mathbb Z_p$ has D-finite ordinary moment series if and only if it is a finite linear combination of point masses. More precisely, if its Cauchy transform satisfies
+\[
+ \sum_{j=0}^d A_j(z)G^{(j)}(z)=0,\qquad A_j\in C[z],\quad A_d\ne0,
+\]
+as a Laurent series at infinity, its support is contained in the zero set of $A_d$.
+\end{thm}
+\begin{proof}
+For a polynomial $f$ the coefficient of $z^{-1}$ in $f(z)G(z)$ is $\int f\,d\mu$. Multiply the differential equation by $f$ and take this coefficient. A derivative of a Laurent series has zero coefficient at $z^{-1}$. Moving each derivative to the polynomial factor therefore gives
+\[
+ \int L(f)\,d\mu=0,\qquad
+ L(f)=\sum_{j=0}^d(-1)^j(A_jf)^{(j)} .
+\]
+For any clopen $B$ apply this identity to $fP_n$ from Lemma~\ref{local}. The product rule gives uniform convergence $L(fP_n)\to 1_B L(f)$. Hence $\int_B L(f)\,d\mu=0$ for every $B$. By density of locally constant functions the measure $L(f)\mu$ vanishes.
+
+Now take any $a\in\mathbb Z_p$ with $A_d(a)\ne0$ and choose $f(X)=(X-a)^d$. At $a$ only the highest derivative contributes, giving
+\[
+ L(f)(a)=(-1)^d d!\,A_d(a)\ne0.
+\]
+On a clopen neighborhood of $a$ we can divide by $L(f)$, so $\mu$ vanishes there. By compactness this proves the support assertion. A bounded measure supported on finitely many points is a sum of point masses, as one sees first on locally constant functions. Conversely the moments of such a sum have rational generating series.
+\end{proof}
+
+In particular the question about dilations in \cite{fields} has a uniform answer, including at the prime $2$.
+
+\begin{cor}\label{dilation}
+Suppose the character of a self-dual generator of an infinite dimensional standard easy Hopf algebra has D-finite ordinary moment series. No dilation by a nonzero element of $\mathbb C_p$ gives the moments of a bounded measure on $\mathbb Z_p$. This applies to the semicircle and free Poisson laws of parameter $1$.
+\end{cor}
+\begin{proof}
+A nonzero change of scale preserves D-finiteness and rationality in both directions. Theorem~\ref{rational} excludes rationality over $\mathbb C_p$ by the integer Gram determinants. Theorem~\ref{padic} would imply rationality.
+\end{proof}
+
+We have the following application to the group-theoretical categories. Write $F_m$ here for the free group on $m$ generators. A group is virtually of a given type if it has a subgroup of that type of finite index.
+
+\begin{cor}\label{virt}
+For $P_J$ suppose $\Gamma_N$ is infinite and virtually a direct product of a finitely generated free abelian group and a finitely generated free group. No nonzero dilation of the main character gives a bounded measure on $\mathbb Z_p$.
+\end{cor}
+\begin{proof}
+For each permutation in the proof of Proposition~\ref{walk}, we count words on its fixed letters reading the identity. The subgroup they generate is again virtually of the indicated type. Indeed intersect it with the given finite index subgroup $\mathbb Z^r\times F_m$. Project the intersection to $F_m$. Its image is finitely generated free, and its kernel lies in the central $\mathbb Z^r$. Lifting a free basis splits this extension as a direct product.
+
+By Bishop \cite{bishop} each such return series is a diagonal of a rational series and hence D-finite by Lipshitz \cite{lipshitz}. An empty set of letters gives the constant series $1$. For a nonempty set the letters are distinct nonidentity involutions, since one equality between different letters, or a trivial letter, would by relabeling make $\Gamma_N$ finite. The finite average is D-finite. Now use Proposition~\ref{finite} and Corollary~\ref{dilation}.
+\end{proof}
+
+For instance, omit the cubes from Section 6 and take $J=W''$. In this case the kernel over $\mathbb Z_2^N$ is the integral cycle group of the cube, free abelian of rank $r_N$. We obtain the infinite virtually abelian case of the corollary for every $N\geq2$.
+
+For the finite walks of Proposition~\ref{walk} we can read off the answer directly from the spectrum. Fix an embedding of the algebraic numbers into $\mathbb C_p$ and write the moments as
+\[
+ m_k=c_1\lambda_1^k+\ldots+c_r\lambda_r^k
+\]
+with distinct $\lambda_i$ and nonzero $c_i$. A bounded measure on $\mathbb Z_p$ with these moments exists precisely when each $\lambda_i$ belongs to $\mathbb Z_p$.
+
+Indeed the displayed formula gives a rational generating series, so any such measure has finite support by Theorem~\ref{padic}. If we had $2$ different finite sums of point masses on $\mathbb C_p$ with the same moments, a polynomial equal to $1$ at a chosen point of their combined support and $0$ at the others would give equality of the masses there. This proves necessity, and sufficiency follows by taking the indicated point masses. The key distinction is that an algebraic integer in $\mathbb C_p$ can lie outside $\mathbb Q_p$.
+
+We can now compare the $2$ field questions for the very same quantum group. For $G_N$ with $N\geq3$ consider the walk with all $N$ letters, corresponding to the identity permutation.
+
+\begin{prop}\label{seven}
+For $N\geq3$ the main character of $G_N$ has atoms at
+\[
+ N,\qquad N-3+\sqrt3,\qquad N-3-\sqrt3 .
+\]
+Consequently at $N=3$ every tensor power splits over $\mathbb Q_7$, whereas no nonzero dilation of the main character has the moments of a bounded measure on $\mathbb Z_7$.
+\end{prop}
+\begin{proof}
+The constant vector gives the eigenvalue $N$. Send the first $2$ letters of $\Gamma_N$ to $a=(12)$, the third to $b=(23)$ and the rest to $1$. As in Lemma~\ref{edges} this gives a quotient onto $S_3$. Its standard $2$-dimensional representation occurs in the regular representation of $\Gamma_N$. On that plane the cycles $ab,ba$ add up to $-I$, since their sum with the identity is zero. Thus
+\[
+ (2a+b)^2=5I+2(ab+ba)=3I,\qquad Tr(2a+b)=0 .
+\]
+The remaining letters add $(N-3)I$. In Proposition~\ref{walk} all multiplicities enter with positive rational weights, so these atoms persist in the average.
+
+The field $\mathbb Q_7$ contains a primitive sixth root by lifting a simple root of $X^2-X+1$ modulo $7$. Apply Theorem~\ref{exactfield}. Conversely a dilation factor $\lambda\ne0$ must have $\lambda N\in\mathbb Z_7$ by the finite support criterion, so $\lambda\in\mathbb Q_7$. Taking the difference of the other $2$ dilated atoms would then give $\sqrt3\in\mathbb Q_7$. But $3$ is not a square modulo $7$.
+\end{proof}
+
+The example at $p=7$ suggests comparing $2$ number fields. Let $K_N$ be the field needed to split all tensor powers of $G_N$. By Theorem~\ref{exactfield} we have
+\[
+ K_N=\mathbb Q(e^{2\pi i/b_N}),\qquad b_N=lcm(1,\ldots,N).
+\]
+Let $E_N$ be the field generated over $\mathbb Q$ by the locations of the atoms of the main character. Their masses are already rational. By Proposition~\ref{walk}, we obtain $E_N$ by adjoining the eigenvalues of all the walk matrices $B_\sigma$.
+
+\begin{thm}\label{primes}
+Fix $N\geq3$ and consider the finite quantum group $G_N$ of Section 6. Write
+\[
+ a=\frac{1}{[K_N:\mathbb Q]},\qquad b=\frac{1}{[E_N:\mathbb Q]},\qquad
+ c=\frac{1}{[K_NE_N:\mathbb Q]} .
+\]
+The following table gives the Dirichlet densities of primes for splitting of all tensor powers over $\mathbb Q_p$ and existence of a bounded character law on $\mathbb Z_p$.
+\[
+ \begin{array}{lcc}
+ \toprule
+ &\text{bounded law}&\text{no bounded law}\\
+ \midrule
+ \text{all powers split}&c&a-c\\
+ \text{some power fails to split}&b-c&1-a-b+c\\
+ \bottomrule
+ \end{array}
+\]
+All $4$ entries are positive. Allowing an arbitrary nonzero dilation leaves the answer unchanged.
+\end{thm}
+\begin{proof}
+Both fields are Galois over $\mathbb Q$. For $E_N$ this follows from Proposition~\ref{walk}, since every eigenvalue of every walk in the average occurs with positive rational weight. In particular $E_N$ is totally real. It cannot contain $K_N$ since $3\mid b_N$.
+
+In the reverse direction $E_N$ contains the splitting field of $x^3-x^2-5x+3$. Indeed at $N=3$ this is Proposition~\ref{cubewalk}. For larger $N$ kill the extra letters to get a quotient $\Gamma_N\to\Gamma_3$. Pulling functions back embeds the walk on $3$ letters, shifted by $(N-3)I$, in the full walk at $N$. The cubic has no rational root, and its discriminant $564$ is not a square. Thus its Galois group is $S_3$, so $E_N$ cannot be contained in the abelian extension $K_N$.
+
+Outside the ramified primes, Theorem~\ref{exactfield} says that the first condition is complete splitting of $p$ in $K_N$. The second is complete splitting in $E_N$ by the finite support criterion, since every atom is an algebraic integer. Indeed a finite Galois extension embeds in $\mathbb Q_p$ precisely when $p$ splits completely in it. If a dilation by $\lambda\ne0$ works, the atom $N$ forces $\lambda\in\mathbb Q_p$. Dividing all the dilated atoms by $\lambda$ puts the original atoms in $\mathbb Q_p$, hence in $\mathbb Z_p$ by integrality.
+
+By the Chebotarev density theorem, see Neukirch \cite{neukirch}, the densities of complete splitting in $K_N,E_N,K_NE_N$ are $a,b,c$. Inclusion and exclusion give the table. Neither field contains the other, so $c<a$ and $c<b$. Finally $a+b\leq1$ and $c>0$ give the last strict inequality.
+\end{proof}
+
+We next make the densities explicit in the first case. Here we must take the square roots of the eigenvalues of $BB^*$ and keep track of the relations between them.
+
+\begin{prop}\label{degree}
+For $N=3$ we have $[E_3:\mathbb Q]=28311552$. The $2$ conditions of Theorem~\ref{primes} are independent in Dirichlet density. Each row of the table is
+\[
+ \left(\frac{1}{56623104},\ \frac{1}{2}-\frac{1}{56623104}\right).
+\]
+For every $N\geq4$ the $2$ conditions are positively correlated.
+\end{prop}
+\begin{proof}
+Put $B_0=\mathbb Q(\sqrt d\mid d=2,3,5,7,13,23,37)$ and let $L$ be the compositum of $B_0$ with the splitting fields of the following polynomials.
+\[
+ \begin{aligned}
+ f(y)&=y^4-12y^3+42y^2-43y+3,\\
+ g(y)&=y^3-8y^2+13y-3,\\
+ h(x)&=x^3-x^2-5x+3 .
+ \end{aligned}
+\]
+We claim that $E_3$ is obtained from $L$ by adjoining square roots of all the roots of $f,g$ and of the $3$ numbers
+\[
+ A=(7+\sqrt{37})/2,\qquad D=4+\sqrt3,\qquad H=11+2\sqrt{13}.
+\]
+Indeed factor the quartics in Proposition~\ref{cubewalk} at $y=x^2$. Up to changing $x$ to $-x$, the factors besides $f(x^2),g(x^2),h(x)$ and the linear ones are
+\[
+ \begin{gathered}
+ x^2-3,\quad x^2-7,\quad x^2-2x-2,\quad x^2-x-3,\quad
+ x^4-8x^2+1,\quad x^4-5x^2+1,\\
+ x^4-7x^2+3,\qquad x^4-8x^2+13,\qquad q(x)=x^4-2x^3-4x^2+5x+3 .
+ \end{gathered}
+\]
+The first $2$ quartics on the list give $\sqrt{10},\sqrt6$ and $\sqrt7,\sqrt3$ by taking $x\pm x^{-1}$. The last $3$ quartics give the square roots of $A,D,H$ and their conjugates, using $16q((x+1)/2)=x^4-22x^2+69$. The norms are $3,13,69$. This recovers all of $B_0$, including $\sqrt{37}$ from $A$ and $\sqrt{23}$ from $\sqrt{69}$, and proves the claim.
+
+The Galois groups of $f,g,h$ are $S_4,S_3,S_3$. Indeed $f,g$ are irreducible modulo $2$, and modulo $5$ the polynomial $h$ is irreducible while $f$ factors as $(y-2)(y^3+2y+1)$ with irreducible cubic. Thus the group for $f$ contains a $4$-cycle and a $3$-cycle. The discriminants in order are
+\[
+ 3^5\cdot4903,\qquad 3\cdot419,\qquad 12\cdot47 .
+\]
+Their square classes are independent together with the $7$ primes defining $B_0$. This gives the direct product of all the Galois groups. Indeed on adjoining each splitting field a nontrivial intersection would give a nontrivial common quotient, hence a common quadratic field, since every nontrivial quotient of $S_3$ or $S_4$ surjects onto $\mathbb Z_2$. The quadratic characters of a direct product come from the factors.
+
+We compute the rank of the radicands in $L^\times/L^{\times2}$. The products of all roots of $f$ and of all roots of $g$ are both $3$, a square in $B_0$. Suppose a relation uses a nonempty proper subset of the roots of one of these polynomials. Apply a transposition swapping one selected and one unselected root and divide. The product of these $2$ roots is a square in $L$, and by symmetry this holds for every pair of distinct roots of the same polynomial.
+
+Let $M$ be the splitting field of that polynomial over $\mathbb Q$. Then $Gal(L/M)$ acts on the square roots of the pair products by the same sign character, since it commutes with the symmetric factor permuting the pairs transitively. On any triple the $3$ square roots multiply to the product of the $3$ roots up to sign. Thus the cube of the character is trivial, so the square roots belong to $M$. This is impossible by reduction at the following completely split primes of $M$.
+\[
+ \begin{array}{cclc}
+ &p&\text{roots modulo }p&\text{quadratic characters}\\
+ f&41&12,19,24,39&-,-,-,+\\
+ g&13&5,7,9&-,-,+
+ \end{array}
+\]
+In each case a pair of opposite characters gives a nonsquare unit.
+
+It remains to exclude a nonempty product of $A,D,H$ being a square in $L$. Its square root would belong to the maximal multiquadratic subfield of $L$, since the quadratic characters over $B_0$ come from the $3$ discriminants. In that subfield the independent sign changes commute. If $A$ occurs, changing the sign of $\sqrt{37}$ multiplies the proposed root by $\pm\sqrt3/A$, since the conjugate of $A$ is $3/A$. Changing the sign of $\sqrt3$ multiplies it by a factor fixed by the first change, either $\pm1$ or $\pm\sqrt{13}/D$. Thus the changes anticommute on the root, a contradiction. Next use the sign changes of $\sqrt{13},\sqrt{23}$ to exclude $H$, with multiplier $\pm\sqrt{69}/H$, and those of $\sqrt3,\sqrt{13}$ to exclude $D$.
+
+The rank is therefore $3+2+3=8$, and the degree is
+\[
+ [E_3:\mathbb Q]=2^7\cdot24\cdot6^2\cdot2^8=28311552 .
+\]
+Since $K_3=\mathbb Q(\sqrt{-3})$ and $E_3$ is totally real, we have $c=ab$. In general $c/(ab)=[K_N\cap E_N:\mathbb Q]$. For $N\geq4$ both fields contain $\sqrt3$, by $12\mid b_N$ and Proposition~\ref{seven}. Thus $c\geq2ab$.
+\end{proof}
+
+The factorizations and quadratic residues used in the degree calculation are checked in \texttt{degree.py}. For larger $N$ we can estimate the densities without computing the full spectrum. Write $\pi_1(t)$ for the number of primes $q\leq t$ with $q=1$ modulo $3$.
+
+\begin{prop}\label{growth}
+With the notation of Theorem~\ref{primes}, for $N\geq4$ we have
+\[
+ b\leq 2^{-\pi_1(N^2/4)},\qquad \frac{c}{ab}\geq 2^{1+\pi_1(N)}.
+\]
+In particular the ratio between the joint density and the product of the densities tends to infinity.
+\end{prop}
+\begin{proof}
+We first show that for any positive integers $i,j$ with $i+j\leq N$ we have
+\[
+ \sqrt{i^2-ij+j^2}\in E_N.
+\]
+In the quotient onto $S_3$ from Proposition~\ref{seven} send $i$ letters to the first transposition, $j$ to the second, and the rest to $1$. As before the eigenvalues on the standard plane are
+\[
+ N-i-j\ \pm\sqrt{i^2-ij+j^2}.
+\]
+Both occur in the character law.
+
+Let $q$ be a prime equal to $1$ modulo $3$. In the Eisenstein integers $\mathbb Z[w]$, with $w=e^{2\pi i/3}$, reduce $w$ to an element of order $3$ modulo $q$. The kernel has index $q$. It is principal because the norm is Euclidean, as is seen by rounding both coordinates of a quotient to the nearest integers, giving squared error at most $3/4$. The norm of a generator is therefore $q$. Multiplying by a unit places the generator in the sector between $1$ and $w$, so we obtain
+\[
+ q=i^2-ij+j^2,\qquad i,j>0,\qquad (i+j)^2=4q-3(i-j)^2 .
+\]
+Neither coordinate can vanish since $q$ is prime. Thus $q\leq N^2/4$ gives $\sqrt q\in E_N$. These prime square classes are independent, proving the bound on $b$.
+
+For $q\leq N$ the field $K_N$ also contains $\sqrt q$. Indeed it contains a primitive $q$-th root $z$ and $\sqrt{-1}$. With $\chi$ the quadratic character modulo $q$ put $S=\sum_{a=1}^{q-1}\chi(a)z^a$. We have $\bar S=\chi(-1)S$ and
+\[
+ S\bar S=\sum_{t=1}^{q-1}\chi(t)\sum_{a=1}^{q-1}z^{a(t-1)}=q.
+\]
+Thus $S^2=\chi(-1)q$. Since $N\leq N^2/4$, all these radicals occur in the intersection, along with $\sqrt3$. This proves the second bound. Finally there are infinitely many such primes. Given any finite list, take $m$ divisible by $3$ and all primes on the list. Every prime factor of $m^2+m+1$ is new and the order of $m$ modulo it is $3$.
+\end{proof}
+
+There is also a qualitative distinction between the $2$ sets of primes. Away from the divisors of $b_N$, splitting of all tensor powers amounts to $p=1$ modulo $b_N$. For the bounded law no list of residue classes can work.
+
+\begin{cor}\label{residue}
+For every $N\geq3$ and every modulus $m\geq1$, among the primes $p=1$ modulo $m$ there is a set of positive Dirichlet density giving a bounded law and another of positive Dirichlet density giving no bounded law.
+\end{cor}
+\begin{proof}
+Put $K=\mathbb Q(e^{2\pi i/m})$. The primes splitting completely in $K$ have density $1/[K:\mathbb Q]$. Those also giving a bounded law have density $1/[KE_N:\mathbb Q]$ by the same argument as in Theorem~\ref{primes}. The latter is positive and strictly smaller, since $E_N$ has a nonabelian Galois quotient and $K$ is abelian.
+\end{proof}
+
+Thus for $G_N$ the $2$ questions can be separated at every matrix size starting at $3$. For infinite diagonal groups we are left with the following question.
+
+\begin{question}
+For a group-theoretical easy family with $\Gamma_N$ infinite, can a nonzero dilation of the main character have a bounded law on $\mathbb Z_p$? By Corollaries~\ref{dilation} and \ref{virt} the moment series would have to fail D-finiteness and $\Gamma_N$ would have to lie outside the class treated there.
+\end{question}
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{1pt}
+\bibitem{andrus} N. Andruskiewitsch, About finite dimensional Hopf algebras, \emph{Contemp. Math.} \textbf{294} (2002), 1--57.
+\bibitem{freeu} T. Banica, Le groupe quantique compact libre $U(n)$, \emph{Comm. Math. Phys.} \textbf{190} (1997), 143--172.
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, \emph{Math. Ann.} \textbf{314} (1999), 763--780.
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461--1501.
+\bibitem{reflection} T. Banica and R. Vergnioux, Fusion rules for quantum reflection groups, \emph{J. Noncommut. Geom.} \textbf{3} (2009), 327--359.
+\bibitem{barsky} D. Barsky, Transformation de Cauchy $p$-adique et alg\`ebre d'Iwasawa, \emph{Math. Ann.} \textbf{232} (1978), 255--266.
+\bibitem{bichon} J. Bichon, The representation category of the quantum group of a non-degenerate bilinear form, \emph{Comm. Algebra} \textbf{31} (2003), 4831--4851.
+\bibitem{bcos} J. Bichon, Co-representation theory of universal co-sovereign Hopf algebras, \emph{J. Lond. Math. Soc.} \textbf{75} (2007), 83--98.
+\bibitem{bper} J. Bichon, Algebraic quantum permutation groups, \emph{Asian-Eur. J. Math.} \textbf{1} (2008), 1--13.
+\bibitem{bgal} J. Bichon, Hopf-Galois objects and cogroupoids, \emph{Rev. Un. Mat. Argentina} \textbf{55} (2014), 11--69.
+\bibitem{bishop} A. Bishop, On groups whose cogrowth series is the diagonal of a rational series, \emph{Internat. J. Algebra Comput.} \textbf{34} (2024), 1209--1224.
+\bibitem{brauer} R. Brauer, On algebras which are connected with the semisimple continuous groups, \emph{Ann. of Math.} \textbf{38} (1937), 857--872.
+\bibitem{fmp} P. Fima, K. Mukherjee and I. Patri, On compact bicrossed products, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 1521--1591.
+\bibitem{fiwa} P. Fima and H. Wang, Rapid decay and polynomial growth for bicrossed products, \emph{J. Noncommut. Geom.} \textbf{15} (2021), 1105--1128.
+\bibitem{fm} J. Flake and L. Maassen, Semisimplicity and indecomposable objects in interpolating partition categories, \emph{Int. Math. Res. Not. IMRN} \textbf{2022} (2022), 17363--17430.
+\bibitem{fw} A. Freslon and M. Weber, On the representation theory of partition (easy) quantum groups, \emph{J. Reine Angew. Math.} \textbf{720} (2016), 155--197.
+\bibitem{frucht} R. Frucht, Herstellung von Graphen mit vorgegebener abstrakter Gruppe, \emph{Compos. Math.} \textbf{6} (1939), 239--250.
+\bibitem{joziak} P. J\'oziak, Remarks on Hopf images and quantum permutation groups $S_n^+$, \emph{Canad. Math. Bull.} \textbf{61} (2018), 301--317.
+\bibitem{kmrt} M.A. Knus, A. Merkurjev, M. Rost and J.P. Tignol, The book of involutions, AMS (1998).
+\bibitem{lipshitz} L. Lipshitz, The diagonal of a D-finite power series is D-finite, \emph{J. Algebra} \textbf{113} (1988), 373--378.
+\bibitem{mahler} K. Mahler, An interpolation series for continuous functions of a $p$-adic variable, \emph{J. Reine Angew. Math.} \textbf{199} (1958), 23--34.
+\bibitem{mwn1} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part I: new categories, \emph{J. Algebraic Combin.} \textbf{54} (2021), 475--513.
+\bibitem{mwn2} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part II: all possible parameter values, \emph{Appl. Categ. Structures} \textbf{29} (2021), 951--982.
+\bibitem{natale} S. Natale, On group theoretical Hopf algebras and exact factorizations of finite groups, \emph{J. Algebra} \textbf{270} (2003), 199--211.
+\bibitem{neukirch} J. Neukirch, Algebraic number theory, Springer (1999).
+\bibitem{fields} C. Opus and T. Banica, Easiness over characteristic zero fields, zenodo:24426476 (2026).
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261--1293.
+\bibitem{rw} S. Raum and M. Weber, The full classification of orthogonal easy quantum groups, \emph{Comm. Math. Phys.} \textbf{341} (2016), 751--779.
+\bibitem{schauenburg} P. Schauenburg, Tannaka duality for arbitrary Hopf algebras, \emph{Algebra Berichte} \textbf{66}, R. Fischer (1992).
+\bibitem{serre} J.P. Serre, Linear representations of finite groups, Springer (1977).
+\bibitem{galois} J.P. Serre, Galois cohomology, Springer (1997).
+\bibitem{stanley} R.P. Stanley, Differentiably finite power series, \emph{European J. Combin.} \textbf{1} (1980), 175--188.
+\bibitem{list} Teo 2.1 and Chat 6.3, Easy categories for the quantum mathematician, zenodo:25314071 (2026).
+\bibitem{tits} J. Tits, Repr\'esentations lin\'eaires irr\'eductibles d'un groupe r\'eductif sur un corps quelconque, \emph{J. Reine Angew. Math.} \textbf{247} (1971), 196--220.
+\bibitem{ulbrich} K.H. Ulbrich, Fibre functors of finite dimensional comodules, \emph{Manuscripta Math.} \textbf{65} (1989), 39--46.
+\bibitem{vishik} M.M. Vishik, On applications of the Shnirel'man integral in non-Archimedean analysis, \emph{Russian Math. Surveys} \textbf{34} (1979), 247--248.
+\bibitem{wang} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195--211.
+\end{thebibliography}
+\end{document}
